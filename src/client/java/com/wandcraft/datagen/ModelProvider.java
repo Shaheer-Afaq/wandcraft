@@ -7,8 +7,7 @@ import net.minecraft.client.data.models.BlockModelGenerators;
 import net.minecraft.client.data.models.ItemModelGenerators;
 
 import net.minecraft.client.data.models.model.ItemModelUtils;
-import wandcraft.ModItems;
-import wandcraft.Wand;
+import wandcraft.items.ModItems;
 import wandcraft.Wandcraft;
 
 public class ModelProvider extends FabricModelProvider {

@@ -22,7 +22,7 @@
 			"wandcraft.client.WandcraftClient"
 		],
 		"fabric-datagen": [
-			"com.wandcraft.datagen.WandcraftDataGenerator"
+			"com.wandcraft.datagen.DataGenerator"
 		]
 	},
 	"mixins": [
