@@ -1,5 +1,6 @@
 package wandcraft.items;
 
+import com.sun.jna.platform.win32.WinNT;
 import net.fabricmc.fabric.api.creativetab.v1.CreativeModeTabEvents;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -7,7 +8,11 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.Items;
 import wandcraft.Wandcraft;
+import wandcraft.spells.Spell;
+import wandcraft.spells.SpellMod;
+import wandcraft.spells.SpellType;
 
 import java.util.function.Function;
 
@@ -15,6 +20,40 @@ import java.util.function.Function;
 public class ModItems {
 
     public static final Item WAND = register("wand", Wand::new, new Item.Properties());
+    public static final Item FIRE_PART = register("fire_part", props -> new SpellPart(props, Spell.FIRE), new Item.Properties());
+    public static final Item WATER_PART = register("water_part", props -> new SpellPart(props, Spell.WATER), new Item.Properties());
+    public static final Item HEAL_PART = register("heal_part", props -> new SpellPart(props, Spell.HEAL), new Item.Properties());
+
+    public static final Item MELEE_PART = register("melee_part", props -> new SpellTypePart(props, SpellType.MELEE), new Item.Properties());
+    public static final Item RANGE_PART = register("range_part", props -> new SpellTypePart(props, SpellType.RANGE), new Item.Properties());
+    public static final Item AOE_PART = register("aoe_part", props -> new SpellTypePart(props, SpellType.AOE), new Item.Properties());
+
+    public static final Item LONG_PART = register("long_part", props -> new SpellModPart(props, SpellMod.LONG), new Item.Properties());
+    public static final Item STRONG_PART = register("strong_part", props -> new SpellModPart(props, SpellMod.STRONG), new Item.Properties());
+
+    public static Item spellPartFor(Spell spell){
+        return switch (spell){
+            case NONE -> Items.AIR;
+            case FIRE -> FIRE_PART;
+            case WATER -> WATER_PART;
+            case HEAL -> HEAL_PART;
+        };
+    }
+    public static Item spellTypePartFor(SpellType type){
+        return switch (type){
+            case NONE -> Items.AIR;
+            case MELEE -> MELEE_PART;
+            case RANGE -> RANGE_PART;
+            case AOE -> AOE_PART;
+        };
+    }
+    public static Item spellModPartFor(SpellMod type){
+        return switch (type){
+            case NONE -> Items.AIR;
+            case LONG -> LONG_PART;
+            case STRONG -> STRONG_PART;
+        };
+    }
 
     public static Item register(String name, Function<Item.Properties, Item> itemFactory, Item.Properties settings) {
         ResourceKey<Item> itemKey = ResourceKey.create(Registries.ITEM, Wandcraft.id(name));
@@ -27,6 +66,14 @@ public class ModItems {
     public static void initialize() {
         CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.COMBAT).register((creativeTab) -> {
             creativeTab.accept(WAND);
+            creativeTab.accept(FIRE_PART);
+            creativeTab.accept(WATER_PART);
+            creativeTab.accept(HEAL_PART);
+            creativeTab.accept(MELEE_PART);
+            creativeTab.accept(RANGE_PART);
+            creativeTab.accept(AOE_PART);
+            creativeTab.accept(LONG_PART);
+            creativeTab.accept(STRONG_PART);
         });
 
     }

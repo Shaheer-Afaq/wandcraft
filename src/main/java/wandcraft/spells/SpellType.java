@@ -1,4 +1,4 @@
-package wandcraft.blocks;
+package wandcraft.spells;
 
 import net.minecraft.util.StringRepresentable;
 
@@ -17,5 +17,9 @@ public enum SpellType implements StringRepresentable {
     @Override
     public String getSerializedName() {
         return name;
+    }
+    public static SpellType byName(String name) {
+        for (SpellType t : values()) if (t.name.equals(name)) return t;
+        return NONE;
     }
 }

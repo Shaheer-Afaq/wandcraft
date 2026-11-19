@@ -1,4 +1,4 @@
-package wandcraft.blocks;
+package wandcraft.spells;
 
 import net.minecraft.util.StringRepresentable;
 
@@ -6,8 +6,8 @@ public enum Spell implements StringRepresentable {
 
     NONE("none",0x3A4A5C),
     FIRE("fire", 0xFF7A1A),
-    HEAL("heal", 0x4CD964),
-    WATER("water", 0x4CD964);
+    HEAL("heal", 0xef4a4a),
+    WATER("water", 0x4a9fef);
 
     private final String name;
     private final int color;
