@@ -1,9 +1,10 @@
-package wandcraft;
+package wandcraft.mod_registerers;
 
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.sounds.SoundEvent;
+import wandcraft.Wandcraft;
 
 public class ModSounds {
     private ModSounds() {

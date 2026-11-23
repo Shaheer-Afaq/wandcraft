@@ -1,5 +1,6 @@
 package wandcraft.spells;
 
+import com.mojang.serialization.Codec;
 import net.minecraft.util.StringRepresentable;
 
 public enum SpellMod implements StringRepresentable {
@@ -9,6 +10,9 @@ public enum SpellMod implements StringRepresentable {
     STRONG("strong");
 
     private final String name;
+
+    public static final Codec<SpellMod> CODEC = StringRepresentable.fromEnum(SpellMod::values);
+
 
     SpellMod(String name) {
         this.name = name;

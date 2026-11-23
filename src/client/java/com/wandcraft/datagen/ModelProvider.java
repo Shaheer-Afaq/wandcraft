@@ -8,7 +8,7 @@ import net.minecraft.client.data.models.ItemModelGenerators;
 
 import net.minecraft.client.data.models.model.ItemModelUtils;
 import net.minecraft.client.data.models.model.ModelTemplates;
-import wandcraft.items.ModItems;
+import wandcraft.mod_registerers.ModItems;
 import wandcraft.Wandcraft;
 
 public class ModelProvider extends FabricModelProvider {
@@ -26,7 +26,19 @@ public class ModelProvider extends FabricModelProvider {
                 ModItems.WAND,
                 ItemModelUtils.tintedModel(Wandcraft.id("item/wand"), new CustomModelDataSource(0, 0xFFFFFF))
         );
+        itemModelGenerator.generateFlatItem(ModItems.CRYSTAL, ModelTemplates.FLAT_ITEM);
+
         itemModelGenerator.generateFlatItem(ModItems.FIRE_PART, ModelTemplates.FLAT_ITEM);
+        itemModelGenerator.generateFlatItem(ModItems.WATER_PART, ModelTemplates.FLAT_ITEM);
+        itemModelGenerator.generateFlatItem(ModItems.HEAL_PART, ModelTemplates.FLAT_ITEM);
+
+        itemModelGenerator.generateFlatItem(ModItems.MELEE_PART, ModelTemplates.FLAT_ITEM);
+        itemModelGenerator.generateFlatItem(ModItems.RANGE_PART, ModelTemplates.FLAT_ITEM);
+        itemModelGenerator.generateFlatItem(ModItems.AOE_PART, ModelTemplates.FLAT_ITEM);
+
+        itemModelGenerator.generateFlatItem(ModItems.LONG_PART, ModelTemplates.FLAT_ITEM);
+        itemModelGenerator.generateFlatItem(ModItems.STRONG_PART, ModelTemplates.FLAT_ITEM);
+
     }
 
     @Override

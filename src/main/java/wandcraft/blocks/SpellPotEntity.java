@@ -6,6 +6,8 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.game.ClientGamePacketListener;
 import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
@@ -13,10 +15,12 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
-import wandcraft.items.ModItems;
+import wandcraft.mod_registerers.ModBlockEntities;
+import wandcraft.mod_registerers.ModItems;
 import wandcraft.spells.Spell;
 import wandcraft.spells.SpellMod;
 import wandcraft.spells.SpellType;
+import wandcraft.wand.StoredSpell;
 
 
 public class SpellPotEntity extends BlockEntity {
@@ -29,14 +33,23 @@ public class SpellPotEntity extends BlockEntity {
     private SpellMod mod = SpellMod.NONE;
     private boolean brewReady = false;
     private int brewTicks = 0;
-    private int brewTime = 100;
+    private final int brewTime = 80;
+
+    private float animTime = 0;
 
     public PotStage stage(){
         if (brewReady) return PotStage.READY;
+        if (brewTicks > 0) return PotStage.BREWING;
+        if (mod != SpellMod.NONE) return PotStage.SPELLMOD;
         if (type != SpellType.NONE) return PotStage.SPELLTYPE;
         if (spell != Spell.NONE) return PotStage.SPELL;
         return PotStage.EMPTY;
     }
+
+    public boolean canAddSpell(){ return stage() == PotStage.EMPTY;}
+    public boolean canAddSpellType(){ return stage() == PotStage.SPELL;}
+    public boolean canAddSpellMod(){ return stage() == PotStage.SPELLTYPE;}
+    public boolean canAddCrystal(){ return stage() == PotStage.SPELLTYPE || stage() == PotStage.SPELLMOD;}
 
     public void addSpell(Spell spell){
         if (canAddSpell()){
@@ -56,34 +69,52 @@ public class SpellPotEntity extends BlockEntity {
             updateBlockState();
         }
     }
-
-    public boolean canAddSpell(){ return stage() == PotStage.EMPTY;}
-    public boolean canAddSpellType(){ return stage() == PotStage.SPELL;}
-    public boolean canAddSpellMod(){ return stage() == PotStage.SPELLTYPE;}
-
-    public boolean addCrystal(){
-        if (stage() == PotStage.EMPTY || stage() == PotStage.BREWING || stage() == PotStage.READY) return false;
-        return true;
+    public void addCrystal(){
+        if (canAddCrystal()){
+            this.brewTicks = 1;
+            updateBlockState();
+        }
     }
 
-    public boolean takeSpell(){
-        if (stage() != PotStage.READY) return false;
-        this.spell = Spell.NONE;
-        this.type = SpellType.NONE;
-        this.mod = SpellMod.NONE;
-        this.brewTicks = 0;
-        this.brewReady = false;
+    public Spell getSpell() { return spell; }
+    public SpellType getSpellType() { return type; }
+    public SpellMod getSpellMod() { return mod; }
+
+    public float getBrewProgress(){
+        return (float) brewTicks / brewTime;
+    }
+
+    public float getAnimTime(float partialTicks){
+        return animTime + partialTicks * (1 + 2 * getBrewProgress());
+    }
+
+    public StoredSpell collectSpell() {
+        StoredSpell s = new StoredSpell(spell, type, mod);
+        spell = Spell.NONE;
+        type = SpellType.NONE;
+        mod = SpellMod.NONE;
+        brewTicks = 0;
+        brewReady = false;
         updateBlockState();
-        return true;
+        return s;
     }
 
     public static void tick(Level level, BlockPos pos, BlockState state, SpellPotEntity pot) {
-        if (pot.brewTicks > 0 && pot.brewTicks < pot.brewTime){
-            pot.brewTicks ++;
+        pot.animTime += 1 + 3 * pot.getBrewProgress();
+        if (pot.stage() != PotStage.BREWING) return;
+        pot.brewTicks ++;
+        if (level.isClientSide()) return;
+
+        if (pot.brewTicks % 5 == 0) level.playSound(null, pos, SoundEvents.RESPAWN_ANCHOR_CHARGE, SoundSource.BLOCKS, 1.0f, pot.getBrewProgress() + 0.5f);
+
+        if (pot.brewTicks >= pot.brewTime){
+            pot.brewReady = true;
+            pot.updateBlockState();
         }
     }
 
     public void dropParts(Level level, BlockPos pos){
+        if (stage() == PotStage.READY) return;
         Block.popResource(level, pos, new ItemStack(ModItems.spellPartFor(spell)));
         Block.popResource(level, pos, new ItemStack(ModItems.spellTypePartFor(type)));
         Block.popResource(level, pos, new ItemStack(ModItems.spellModPartFor(mod)));
@@ -94,7 +125,6 @@ public class SpellPotEntity extends BlockEntity {
         if (level != null && !level.isClientSide()){
             level.setBlock(worldPosition, getBlockState()
                     .setValue(SpellPot.SPELL, spell)
-                    .setValue(SpellPot.MOD, mod)
                     .setValue(SpellPot.STAGE, stage()), Block.UPDATE_ALL);
         }
     }
@@ -104,21 +134,19 @@ public class SpellPotEntity extends BlockEntity {
         output.putString("spell", spell.getSerializedName());
         output.putString("type", type.getSerializedName());
         output.putString("mod", mod.getSerializedName());
-        output.putBoolean("brewReady", brewReady);
-        output.putInt("brewTicks", brewTicks);
+        output.putBoolean("brew_ready", brewReady);
+        output.putInt("brew_ticks", brewTicks);
         super.saveAdditional(output);
     }
-
     @Override
     protected void loadAdditional(ValueInput input) {
         super.loadAdditional(input);
         this.spell = Spell.byName(input.getStringOr("spell", "none"));
         this.type = SpellType.byName(input.getStringOr("type", "none"));
         this.mod = SpellMod.byName(input.getStringOr("mod", "none"));
-        this.brewTicks = input.getIntOr("brew_ticks", 0);
         this.brewReady = input.getBooleanOr("brew_ready", false);
+        this.brewTicks = input.getIntOr("brew_ticks", 0);
     }
-
     @Override
     public CompoundTag getUpdateTag(HolderLookup.Provider registryLookup) {
         return saveWithoutMetadata(registryLookup);
@@ -136,5 +164,4 @@ public class SpellPotEntity extends BlockEntity {
         BlockState state = getBlockState();
         level.sendBlockUpdated(worldPosition, state, state, Block.UPDATE_ALL);
     }
-
 }

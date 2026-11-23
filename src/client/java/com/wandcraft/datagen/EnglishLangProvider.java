@@ -3,6 +3,7 @@ package com.wandcraft.datagen;
 import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricLanguageProvider;
 import net.minecraft.core.HolderLookup;
+import net.minecraft.world.waypoints.WaypointStyleAsset;
 
 import java.util.concurrent.CompletableFuture;
 
@@ -13,23 +14,20 @@ public class EnglishLangProvider extends FabricLanguageProvider {
 
     @Override
     public void generateTranslations(HolderLookup.Provider holderLookup, TranslationBuilder translationBuilder) {
-        translationBuilder.add("item.better-smp.war_token", "War Token");
-        translationBuilder.add("item.better-smp.wooden_kit", "Wooden Kit");
-        translationBuilder.add("item.better-smp.stone_kit", "Stone Kit");
-        translationBuilder.add("item.better-smp.iron_kit", "Iron Kit");
-        translationBuilder.add("item.better-smp.reapers_scyth", "Reaper's Scyth");
-        translationBuilder.add("item.better-smp.bloodlust_knife", "Bloodlust Knife");
+        translationBuilder.add("item.wandcraft.wand", "Wand");
+        translationBuilder.add("item.wandcraft.crystal", "Crystal");
+        translationBuilder.add("block.wandcraft.spell_pot", "Spell Pot");
 
-        translationBuilder.add("sound.better-smp.dash", "Scyth Dashes");
-        translationBuilder.add("sound.better-smp.scyth-hit", "Scyth Strikes");
-        translationBuilder.add("sound.better-smp.knife-backstab", "Knife Backstabs");
-        translationBuilder.add("sound.better-smp.knife-stab", "Knife Stabs");
-        translationBuilder.add("sound.better-smp.bleed", "Blood Spurts");
+        translationBuilder.add("item.wandcraft.fire_part", "Fire Part");
+        translationBuilder.add("item.wandcraft.water_part", "Water Part");
+        translationBuilder.add("item.wandcraft.heal_part", "Heal Part");
 
-        translationBuilder.add("effect.better-smp.bleeding", "Bleeding");
+        translationBuilder.add("item.wandcraft.melee_part", "Melee Part");
+        translationBuilder.add("item.wandcraft.range_part", "Range Part");
+        translationBuilder.add("item.wandcraft.aoe_part", "AOE Part");
 
-        translationBuilder.add("death.attack.bleeding", "%s bled to death");
-        translationBuilder.add("death.attack.bleeding.player", "%s bled to death while fighting %s");
+        translationBuilder.add("item.wandcraft.long_part", "Long Part");
+        translationBuilder.add("item.wandcraft.strong_part", "Strong Part");
 
     }
 }

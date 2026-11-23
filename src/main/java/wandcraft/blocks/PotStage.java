@@ -7,6 +7,7 @@ public enum PotStage implements StringRepresentable {
     EMPTY("empty"),
     SPELL("spell"),
     SPELLTYPE("spell_type"),
+    SPELLMOD("spell_mod"),
     BREWING("brewing"),
     READY("ready");
 

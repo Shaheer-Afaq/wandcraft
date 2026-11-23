@@ -3,7 +3,7 @@ package com.wandcraft.datagen;
 import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricBlockLootSubProvider;
 import net.minecraft.core.HolderLookup;
-import wandcraft.blocks.ModBlocks;
+import wandcraft.mod_registerers.ModBlocks;
 
 import java.util.concurrent.CompletableFuture;
 

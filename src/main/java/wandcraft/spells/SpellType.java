@@ -1,5 +1,6 @@
 package wandcraft.spells;
 
+import com.mojang.serialization.Codec;
 import net.minecraft.util.StringRepresentable;
 
 public enum SpellType implements StringRepresentable {
@@ -10,6 +11,8 @@ public enum SpellType implements StringRepresentable {
     AOE("heal");
 
     private final String name;
+
+    public static final Codec<SpellType> CODEC = StringRepresentable.fromEnum(SpellType::values);
 
     SpellType(String name) {
         this.name = name;

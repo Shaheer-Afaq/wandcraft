@@ -6,9 +6,11 @@ import net.minecraft.resources.Identifier;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import wandcraft.blocks.ModBlockEntities;
-import wandcraft.blocks.ModBlocks;
-import wandcraft.items.ModItems;
+import wandcraft.mod_registerers.ModComponents;
+import wandcraft.mod_registerers.ModSounds;
+import wandcraft.mod_registerers.ModBlockEntities;
+import wandcraft.mod_registerers.ModBlocks;
+import wandcraft.mod_registerers.ModItems;
 
 public class Wandcraft implements ModInitializer {
 	public static final String MOD_ID = "wandcraft";
@@ -21,6 +23,7 @@ public class Wandcraft implements ModInitializer {
 		ModBlocks.initialize();
 		ModBlockEntities.initialize();
 		ModSounds.initialize();
+		ModComponents.initialize();
 	}
 
 	public static Identifier id(String path) {

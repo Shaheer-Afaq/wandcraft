@@ -1,14 +1,10 @@
 package wandcraft.blocks;
 
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.component.DataComponents;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
-import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.component.CustomModelData;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.BaseEntityBlock;
@@ -24,24 +20,23 @@ import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import org.jetbrains.annotations.Nullable;
-import wandcraft.items.ModItems;
-import wandcraft.items.SpellPart;
-import wandcraft.items.SpellTypePart;
-import wandcraft.items.Wand;
-import wandcraft.spells.Spell;
-import wandcraft.spells.SpellMod;
-import wandcraft.spells.SpellType;
-
-import java.util.List;
+import wandcraft.mod_registerers.ModBlockEntities;
+import wandcraft.mod_registerers.ModComponents;
+import wandcraft.items.*;
+import wandcraft.spells.*;
+import wandcraft.wand.Wand;
+import wandcraft.wand.WandSpells;
 
 
 public class SpellPot extends BaseEntityBlock {
     public SpellPot(Properties settings) {
         super(settings.sound(SoundType.NETHERITE_BLOCK).noOcclusion()
                 .lightLevel(state -> switch (state.getValue(STAGE)) {
-                    case BREWING, READY -> 12;
-                    case SPELL, SPELLTYPE -> 8;
-                    default -> 5;
+                    case BREWING, READY -> 15;
+                    case SPELLMOD -> 12;
+                    case SPELLTYPE -> 9;
+                    case SPELL-> 6;
+                    default -> 2;
                 })
         );
         registerDefaultState(stateDefinition.any()
@@ -74,13 +69,6 @@ public class SpellPot extends BaseEntityBlock {
         builder.add(STAGE, SPELL, MOD);
     }
 
-    public void setLiquidColor(ItemStack stack, int color){
-        if (stack.getItem() instanceof Wand){
-            stack.set(DataComponents.CUSTOM_MODEL_DATA,
-                    new CustomModelData(List.of(), List.of(), List.of(), List.of(color)));
-        }
-    }
-
     @Nullable
     @Override
     public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level level, BlockState state, BlockEntityType<T> type) {
@@ -91,16 +79,31 @@ public class SpellPot extends BaseEntityBlock {
     protected InteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
         if (!(level.getBlockEntity(pos) instanceof SpellPotEntity pot)) return InteractionResult.TRY_WITH_EMPTY_HAND;
 
+        if (stack.getItem() instanceof Wand){
+            if (pot.stage() == PotStage.READY){
+                if (!level.isClientSide()){
+                    WandSpells old = stack.getOrDefault(ModComponents.WAND_SPELLS, WandSpells.EMPTY);
+                    Wand.setSpells(stack, old.add(pot.collectSpell()));
+                }
+                return InteractionResult.SUCCESS;
+            }
+            return InteractionResult.FAIL;
+        }
+
         boolean isSpell = stack.getItem() instanceof SpellPart;
         boolean isSpellType = stack.getItem() instanceof SpellTypePart;
+        boolean isSpellMod = stack.getItem() instanceof SpellModPart;
+        boolean isCrystal = stack.getItem() instanceof Crystal;
 
-        if (!isSpell && !isSpellType) return InteractionResult.TRY_WITH_EMPTY_HAND;
+        if (!isSpell && !isSpellType && !isSpellMod && !isCrystal) return InteractionResult.TRY_WITH_EMPTY_HAND;
 
-        if (isSpell ? !pot.canAddSpell() : !pot.canAddSpellType()) return InteractionResult.FAIL;
+        if (isSpell ? !pot.canAddSpell() : isSpellType ? !pot.canAddSpellType() : isSpellMod ? !pot.canAddSpellMod() : !pot.canAddCrystal()) return InteractionResult.FAIL;
 
         if (!level.isClientSide()) {
             if (stack.getItem() instanceof SpellPart part) pot.addSpell(part.getSpell());
             else if (stack.getItem() instanceof SpellTypePart typePart) pot.addSpellType(typePart.getType());
+            else if (stack.getItem() instanceof SpellModPart modPart) pot.addSpellMod(modPart.getMod());
+            else if (isCrystal) pot.addCrystal();
             stack.consume(1, player);
         }
         return InteractionResult.SUCCESS;

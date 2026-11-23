@@ -1,7 +1,6 @@
-package wandcraft.items;
+package wandcraft.spells;
 
 import net.minecraft.world.item.Item;
-import wandcraft.spells.Spell;
 
 public class SpellPart extends Item {
 

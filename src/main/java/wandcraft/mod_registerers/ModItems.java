@@ -1,6 +1,5 @@
-package wandcraft.items;
+package wandcraft.mod_registerers;
 
-import com.sun.jna.platform.win32.WinNT;
 import net.fabricmc.fabric.api.creativetab.v1.CreativeModeTabEvents;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -10,9 +9,9 @@ import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
 import wandcraft.Wandcraft;
-import wandcraft.spells.Spell;
-import wandcraft.spells.SpellMod;
-import wandcraft.spells.SpellType;
+import wandcraft.items.Crystal;
+import wandcraft.spells.*;
+import wandcraft.wand.Wand;
 
 import java.util.function.Function;
 
@@ -20,6 +19,7 @@ import java.util.function.Function;
 public class ModItems {
 
     public static final Item WAND = register("wand", Wand::new, new Item.Properties());
+    public static final Item CRYSTAL = register("crystal", Crystal::new, new Item.Properties());
     public static final Item FIRE_PART = register("fire_part", props -> new SpellPart(props, Spell.FIRE), new Item.Properties());
     public static final Item WATER_PART = register("water_part", props -> new SpellPart(props, Spell.WATER), new Item.Properties());
     public static final Item HEAL_PART = register("heal_part", props -> new SpellPart(props, Spell.HEAL), new Item.Properties());
@@ -66,6 +66,7 @@ public class ModItems {
     public static void initialize() {
         CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.COMBAT).register((creativeTab) -> {
             creativeTab.accept(WAND);
+            creativeTab.accept(CRYSTAL);
             creativeTab.accept(FIRE_PART);
             creativeTab.accept(WATER_PART);
             creativeTab.accept(HEAL_PART);

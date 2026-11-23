@@ -1,16 +1,13 @@
 {
-  "death.attack.bleeding": "%s bled to death",
-  "death.attack.bleeding.player": "%s bled to death while fighting %s",
-  "effect.better-smp.bleeding": "Bleeding",
-  "item.better-smp.bloodlust_knife": "Bloodlust Knife",
-  "item.better-smp.iron_kit": "Iron Kit",
-  "item.better-smp.reapers_scyth": "Reaper's Scyth",
-  "item.better-smp.stone_kit": "Stone Kit",
-  "item.better-smp.war_token": "War Token",
-  "item.better-smp.wooden_kit": "Wooden Kit",
-  "sound.better-smp.bleed": "Blood Spurts",
-  "sound.better-smp.dash": "Scyth Dashes",
-  "sound.better-smp.knife-backstab": "Knife Backstabs",
-  "sound.better-smp.knife-stab": "Knife Stabs",
-  "sound.better-smp.scyth-hit": "Scyth Strikes"
+  "block.wandcraft.spell_pot": "Spell Pot",
+  "item.wandcraft.aoe_part": "AOE Part",
+  "item.wandcraft.crystal": "Crystal",
+  "item.wandcraft.fire_part": "Fire Part",
+  "item.wandcraft.heal_part": "Heal Part",
+  "item.wandcraft.long_part": "Long Part",
+  "item.wandcraft.melee_part": "Melee Part",
+  "item.wandcraft.range_part": "Range Part",
+  "item.wandcraft.strong_part": "Strong Part",
+  "item.wandcraft.wand": "Wand",
+  "item.wandcraft.water_part": "Water Part"
 }
