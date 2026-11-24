@@ -1,6 +1,10 @@
 package wandcraft.blocks;
 
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
@@ -26,6 +30,8 @@ import wandcraft.items.*;
 import wandcraft.spells.*;
 import wandcraft.wand.Wand;
 import wandcraft.wand.WandSpells;
+
+import java.util.Random;
 
 
 public class SpellPot extends BaseEntityBlock {
@@ -84,6 +90,7 @@ public class SpellPot extends BaseEntityBlock {
                 if (!level.isClientSide()){
                     WandSpells old = stack.getOrDefault(ModComponents.WAND_SPELLS, WandSpells.EMPTY);
                     Wand.setSpells(stack, old.add(pot.collectSpell()));
+                    level.playSound(null, pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, SoundEvents.ENCHANTMENT_TABLE_USE, SoundSource.BLOCKS, 1.0F, level.getRandom().nextFloat() * 0.4f + 0.6f);
                 }
                 return InteractionResult.SUCCESS;
             }
@@ -100,19 +107,44 @@ public class SpellPot extends BaseEntityBlock {
         if (isSpell ? !pot.canAddSpell() : isSpellType ? !pot.canAddSpellType() : isSpellMod ? !pot.canAddSpellMod() : !pot.canAddCrystal()) return InteractionResult.FAIL;
 
         if (!level.isClientSide()) {
-            if (stack.getItem() instanceof SpellPart part) pot.addSpell(part.getSpell());
-            else if (stack.getItem() instanceof SpellTypePart typePart) pot.addSpellType(typePart.getType());
-            else if (stack.getItem() instanceof SpellModPart modPart) pot.addSpellMod(modPart.getMod());
-            else if (isCrystal) pot.addCrystal();
+            if (stack.getItem() instanceof SpellPart part) {
+                pot.addSpell(part.getSpell());
+                level.playSound(null, pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, SoundEvents.RESPAWN_ANCHOR_CHARGE, SoundSource.BLOCKS, 1.0F, 0.5F);
+            }
+            else if (stack.getItem() instanceof SpellTypePart typePart) {
+                pot.addSpellType(typePart.getType());
+                level.playSound(null, pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, SoundEvents.RESPAWN_ANCHOR_CHARGE, SoundSource.BLOCKS, 1.0F, 0.7F);
+            }
+            else if (stack.getItem() instanceof SpellModPart modPart) {
+                pot.addSpellMod(modPart.getMod());
+                level.playSound(null, pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, SoundEvents.RESPAWN_ANCHOR_CHARGE, SoundSource.BLOCKS, 1.0F, 0.9F);
+            }
+            else if (isCrystal) {
+                pot.addCrystal();
+                level.playSound(null, pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, SoundEvents.BEACON_ACTIVATE, SoundSource.BLOCKS, 1.0F, 1.0F);
+            }
             stack.consume(1, player);
         }
         return InteractionResult.SUCCESS;
     }
 
     @Override
+    public void animateTick(final BlockState state, final Level level, final BlockPos pos, final RandomSource random) {
+        if (random.nextInt(5) != 0) return;
+        PotStage stage = state.getValue(STAGE);
+        if (stage == PotStage.EMPTY) return;
+
+        level.playLocalSound(pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5,
+                state.getValue(STAGE) == PotStage.READY? SoundEvents.BUBBLE_COLUMN_WHIRLPOOL_AMBIENT : SoundEvents.CONDUIT_AMBIENT,
+                SoundSource.BLOCKS, level.getRandom().nextFloat() + 0.6f, level.getRandom().nextFloat() + 0.5f, false);
+
+    }
+
+    @Override
     public BlockState playerWillDestroy(Level level, BlockPos pos, BlockState state, Player player) {
         if (!level.isClientSide() && level.getBlockEntity(pos) instanceof SpellPotEntity pot) {
             pot.dropParts(level, pos);
+            level.playSound(null, pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, SoundEvents.BEACON_DEACTIVATE, SoundSource.BLOCKS, 1.0F, level.getRandom().nextFloat() + 0.5f);
         }
         return super.playerWillDestroy(level, pos, state, player);
     }

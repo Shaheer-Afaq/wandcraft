@@ -2,12 +2,17 @@ package wandcraft.blocks;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
+import net.minecraft.core.particles.DustParticleOptions;
+import net.minecraft.core.particles.ParticleOptions;
+import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.game.ClientGamePacketListener;
 import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.util.RandomSource;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
@@ -15,6 +20,7 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
+import net.minecraft.world.phys.Vec3;
 import wandcraft.mod_registerers.ModBlockEntities;
 import wandcraft.mod_registerers.ModItems;
 import wandcraft.spells.Spell;
@@ -85,7 +91,7 @@ public class SpellPotEntity extends BlockEntity {
     }
 
     public float getAnimTime(float partialTicks){
-        return animTime + partialTicks * (1 + 2 * getBrewProgress());
+        return animTime + partialTicks * (1 + 3 * getBrewProgress());
     }
 
     public StoredSpell collectSpell() {
@@ -105,10 +111,13 @@ public class SpellPotEntity extends BlockEntity {
         pot.brewTicks ++;
         if (level.isClientSide()) return;
 
-        if (pot.brewTicks % 5 == 0) level.playSound(null, pos, SoundEvents.RESPAWN_ANCHOR_CHARGE, SoundSource.BLOCKS, 1.0f, pot.getBrewProgress() + 0.5f);
+        if (pot.brewTicks % 5 == 0) level.playSound(null, pos, SoundEvents.RESPAWN_ANCHOR_CHARGE, SoundSource.BLOCKS, 1.0f, pot.getBrewProgress() + 0.2f);
 
         if (pot.brewTicks >= pot.brewTime){
             pot.brewReady = true;
+            level.playSound(null, pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, SoundEvents.BEACON_POWER_SELECT, SoundSource.BLOCKS, 1.0F, 1.5F);
+            level.playSound(null, pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, SoundEvents.GENERIC_EXPLODE, SoundSource.BLOCKS, 1.0F, 1.5F);
+            spawnBurst((ServerLevel) level, pos, pot.getSpell().color());
             pot.updateBlockState();
         }
     }
@@ -126,6 +135,25 @@ public class SpellPotEntity extends BlockEntity {
             level.setBlock(worldPosition, getBlockState()
                     .setValue(SpellPot.SPELL, spell)
                     .setValue(SpellPot.STAGE, stage()), Block.UPDATE_ALL);
+        }
+    }
+
+    public static void spawnBurst(ServerLevel level, BlockPos pos, int color) {
+        RandomSource random = level.getRandom();
+        double cx = pos.getX() + 0.5, cy = pos.getY() + 1.1, cz = pos.getZ() + 0.5;
+
+        for (int i = 0; i < 100; i++) {
+            double angle = random.nextDouble() * Math.PI * 2;
+            double dy = random.nextDouble() * 2 - 1;
+            double flat = Math.sqrt(1 - dy * dy);
+            double dx = Math.cos(angle);
+            double dz = Math.sin(angle);
+
+            ParticleOptions particle;
+            if (random.nextFloat() < 0.5) particle = ParticleTypes.END_ROD;
+            else particle = ParticleTypes.FIREWORK;
+
+            level.sendParticles(particle, cx, cy, cz, 0, dx, dy, dz, 0.1 + random.nextDouble() * 0.3);
         }
     }
 
