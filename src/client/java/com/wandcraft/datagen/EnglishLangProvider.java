@@ -24,10 +24,12 @@ public class EnglishLangProvider extends FabricLanguageProvider {
 
         translationBuilder.add("item.wandcraft.melee_part", "Melee Part");
         translationBuilder.add("item.wandcraft.range_part", "Range Part");
-        translationBuilder.add("item.wandcraft.aoe_part", "AOE Part");
+        translationBuilder.add("item.wandcraft.self_part", "Self Part");
 
         translationBuilder.add("item.wandcraft.long_part", "Long Part");
         translationBuilder.add("item.wandcraft.strong_part", "Strong Part");
+        translationBuilder.add("item.wandcraft.splash_part", "Strong Part");
 
+        translationBuilder.add("block.wandcraft.crystal_ore", "Crystal Ore");
     }
 }

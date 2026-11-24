@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "wandcraft:item/aoe_part"
+    "model": "wandcraft:item/self_part"
   }
 }

@@ -9,6 +9,7 @@ import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import wandcraft.Wandcraft;
 import wandcraft.blocks.SpellPot;
@@ -24,9 +25,19 @@ public class ModBlocks {
             true
     );
 
+    public static final Block CRYSTAL_ORE = register(
+            "crystal_ore",
+            Block::new,
+            BlockBehaviour.Properties.ofFullCopy(Blocks.NETHER_QUARTZ_ORE),
+            true
+    );
+
     public static void initialize() {
         CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.FUNCTIONAL_BLOCKS).register((creativeTab) -> {
             creativeTab.accept(ModBlocks.SPELL_POT.asItem());
+        });
+        CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.NATURAL_BLOCKS).register((creativeTab) -> {
+            creativeTab.accept(ModBlocks.CRYSTAL_ORE.asItem());
         });
     }
 

@@ -8,9 +8,10 @@ import net.minecraft.client.data.models.ItemModelGenerators;
 
 import net.minecraft.client.data.models.model.ItemModelUtils;
 import net.minecraft.client.data.models.model.ModelTemplates;
+import net.minecraft.client.data.models.model.TexturedModel;
+import wandcraft.mod_registerers.ModBlocks;
 import wandcraft.mod_registerers.ModItems;
 import wandcraft.Wandcraft;
-import wandcraft.wand.Wand;
 
 public class ModelProvider extends FabricModelProvider {
     public ModelProvider(FabricPackOutput output) {
@@ -19,6 +20,7 @@ public class ModelProvider extends FabricModelProvider {
 
     @Override
     public void generateBlockStateModels(BlockModelGenerators blockStateModelGenerator) {
+        blockStateModelGenerator.createTrivialBlock(ModBlocks.CRYSTAL_ORE, TexturedModel.CUBE);
     }
 
     @Override
@@ -36,7 +38,7 @@ public class ModelProvider extends FabricModelProvider {
 
         itemModelGenerator.generateFlatItem(ModItems.MELEE_PART, ModelTemplates.FLAT_ITEM);
         itemModelGenerator.generateFlatItem(ModItems.RANGE_PART, ModelTemplates.FLAT_ITEM);
-        itemModelGenerator.generateFlatItem(ModItems.AOE_PART, ModelTemplates.FLAT_ITEM);
+        itemModelGenerator.generateFlatItem(ModItems.SELF_PART, ModelTemplates.FLAT_ITEM);
 
         itemModelGenerator.generateFlatItem(ModItems.LONG_PART, ModelTemplates.FLAT_ITEM);
         itemModelGenerator.generateFlatItem(ModItems.STRONG_PART, ModelTemplates.FLAT_ITEM);

@@ -8,7 +8,7 @@ public enum SpellType implements StringRepresentable {
     NONE("none"),
     MELEE("melee"),
     RANGE("range"),
-    AOE("heal");
+    SELF("self");
 
     private final String name;
 

@@ -6,7 +6,7 @@ import net.minecraft.util.StringRepresentable;
 public enum Spell implements StringRepresentable {
     NONE("none",0x3A4A5C),
     FIRE("fire", 0xFF7A1A),
-    HEAL("heal", 0xef4a4a),
+    HEAL("health", 0xef4a4a),
     WATER("water", 0x4a9fef);
 
     Spell(String name, int color) {

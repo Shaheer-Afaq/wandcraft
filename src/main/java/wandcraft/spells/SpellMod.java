@@ -7,7 +7,10 @@ public enum SpellMod implements StringRepresentable {
 
     NONE("none"),
     LONG("long"),
-    STRONG("strong");
+    STRONG("strong"),
+    SPLASH("splash");
+
+
 
     private final String name;
 

@@ -26,10 +26,11 @@ public class ModItems {
 
     public static final Item MELEE_PART = register("melee_part", props -> new SpellTypePart(props, SpellType.MELEE), new Item.Properties());
     public static final Item RANGE_PART = register("range_part", props -> new SpellTypePart(props, SpellType.RANGE), new Item.Properties());
-    public static final Item AOE_PART = register("aoe_part", props -> new SpellTypePart(props, SpellType.AOE), new Item.Properties());
+    public static final Item SELF_PART = register("self_part", props -> new SpellTypePart(props, SpellType.SELF), new Item.Properties());
 
     public static final Item LONG_PART = register("long_part", props -> new SpellModPart(props, SpellMod.LONG), new Item.Properties());
     public static final Item STRONG_PART = register("strong_part", props -> new SpellModPart(props, SpellMod.STRONG), new Item.Properties());
+    public static final Item SPLASH_PART = register("splash_part", props -> new SpellModPart(props, SpellMod.SPLASH), new Item.Properties());
 
     public static Item spellPartFor(Spell spell){
         return switch (spell){
@@ -44,7 +45,7 @@ public class ModItems {
             case NONE -> Items.AIR;
             case MELEE -> MELEE_PART;
             case RANGE -> RANGE_PART;
-            case AOE -> AOE_PART;
+            case SELF -> SELF_PART;
         };
     }
     public static Item spellModPartFor(SpellMod type){
@@ -52,6 +53,7 @@ public class ModItems {
             case NONE -> Items.AIR;
             case LONG -> LONG_PART;
             case STRONG -> STRONG_PART;
+            case SPLASH -> SPLASH_PART;
         };
     }
 
@@ -67,14 +69,18 @@ public class ModItems {
         CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.COMBAT).register((creativeTab) -> {
             creativeTab.accept(WAND);
             creativeTab.accept(CRYSTAL);
+
             creativeTab.accept(FIRE_PART);
             creativeTab.accept(WATER_PART);
             creativeTab.accept(HEAL_PART);
+
             creativeTab.accept(MELEE_PART);
             creativeTab.accept(RANGE_PART);
-            creativeTab.accept(AOE_PART);
+            creativeTab.accept(SELF_PART);
+
             creativeTab.accept(LONG_PART);
             creativeTab.accept(STRONG_PART);
+            creativeTab.accept(SPLASH_PART);
         });
 
     }

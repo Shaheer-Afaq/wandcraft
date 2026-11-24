@@ -15,6 +15,6 @@ public class BlockLootTableProvider extends FabricBlockLootSubProvider {
     @Override
     public void generate() {
         dropSelf(ModBlocks.SPELL_POT);
-
+//        drop
     }
 }

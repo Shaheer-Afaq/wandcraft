@@ -1,12 +1,14 @@
 {
+  "block.wandcraft.crystal_ore": "Crystal Ore",
   "block.wandcraft.spell_pot": "Spell Pot",
-  "item.wandcraft.aoe_part": "AOE Part",
   "item.wandcraft.crystal": "Crystal",
   "item.wandcraft.fire_part": "Fire Part",
   "item.wandcraft.heal_part": "Heal Part",
   "item.wandcraft.long_part": "Long Part",
   "item.wandcraft.melee_part": "Melee Part",
   "item.wandcraft.range_part": "Range Part",
+  "item.wandcraft.self_part": "Self Part",
+  "item.wandcraft.splash_part": "Strong Part",
   "item.wandcraft.strong_part": "Strong Part",
   "item.wandcraft.wand": "Wand",
   "item.wandcraft.water_part": "Water Part"
