@@ -20,9 +20,11 @@ public class ModItems {
 
     public static final Item WAND = register("wand", Wand::new, new Item.Properties());
     public static final Item CRYSTAL = register("crystal", Crystal::new, new Item.Properties());
+
     public static final Item FIRE_PART = register("fire_part", props -> new SpellPart(props, Spell.FIRE), new Item.Properties());
     public static final Item WATER_PART = register("water_part", props -> new SpellPart(props, Spell.WATER), new Item.Properties());
     public static final Item HEAL_PART = register("heal_part", props -> new SpellPart(props, Spell.HEAL), new Item.Properties());
+    public static final Item ELECTRO_PART = register("electro_part", props -> new SpellPart(props, Spell.ELECTRO), new Item.Properties());
 
     public static final Item MELEE_PART = register("melee_part", props -> new SpellTypePart(props, SpellType.MELEE), new Item.Properties());
     public static final Item RANGE_PART = register("range_part", props -> new SpellTypePart(props, SpellType.RANGE), new Item.Properties());
@@ -38,6 +40,7 @@ public class ModItems {
             case FIRE -> FIRE_PART;
             case WATER -> WATER_PART;
             case HEAL -> HEAL_PART;
+            case ELECTRO -> ELECTRO_PART;
         };
     }
     public static Item spellTypePartFor(SpellType type){
@@ -48,8 +51,8 @@ public class ModItems {
             case SELF -> SELF_PART;
         };
     }
-    public static Item spellModPartFor(SpellMod type){
-        return switch (type){
+    public static Item spellModPartFor(SpellMod mod){
+        return switch (mod){
             case NONE -> Items.AIR;
             case LONG -> LONG_PART;
             case STRONG -> STRONG_PART;
@@ -73,6 +76,7 @@ public class ModItems {
             creativeTab.accept(FIRE_PART);
             creativeTab.accept(WATER_PART);
             creativeTab.accept(HEAL_PART);
+            creativeTab.accept(ELECTRO_PART);
 
             creativeTab.accept(MELEE_PART);
             creativeTab.accept(RANGE_PART);

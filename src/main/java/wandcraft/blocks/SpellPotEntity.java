@@ -111,12 +111,14 @@ public class SpellPotEntity extends BlockEntity {
         pot.brewTicks ++;
         if (level.isClientSide()) return;
 
-        if (pot.brewTicks % 5 == 0) level.playSound(null, pos, SoundEvents.RESPAWN_ANCHOR_CHARGE, SoundSource.BLOCKS, 1.0f, pot.getBrewProgress() + 0.2f);
+        if (pot.brewTicks % 5 == 0) level.playSound(null, pos, SoundEvents.RESPAWN_ANCHOR_CHARGE, SoundSource.BLOCKS, 1.0f, pot.getBrewProgress() * 1.5f + 0.1f);
 
         if (pot.brewTicks >= pot.brewTime){
             pot.brewReady = true;
-            level.playSound(null, pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, SoundEvents.BEACON_POWER_SELECT, SoundSource.BLOCKS, 1.0F, 1.5F);
+            level.playSound(null, pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, SoundEvents.BEACON_POWER_SELECT, SoundSource.BLOCKS, 2.0F, 1.5F);
             level.playSound(null, pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, SoundEvents.GENERIC_EXPLODE, SoundSource.BLOCKS, 1.0F, 1.5F);
+            level.playSound(null, pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, SoundEvents.FIREWORK_ROCKET_LARGE_BLAST, SoundSource.BLOCKS, 1.0F, 1.5F);
+            level.playSound(null, pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, SoundEvents.FIREWORK_ROCKET_TWINKLE, SoundSource.BLOCKS, 1.0F, 1.5F);
             spawnBurst((ServerLevel) level, pos, pot.getSpell().color());
             pot.updateBlockState();
         }
@@ -145,7 +147,6 @@ public class SpellPotEntity extends BlockEntity {
         for (int i = 0; i < 100; i++) {
             double angle = random.nextDouble() * Math.PI * 2;
             double dy = random.nextDouble() * 2 - 1;
-            double flat = Math.sqrt(1 - dy * dy);
             double dx = Math.cos(angle);
             double dz = Math.sin(angle);
 

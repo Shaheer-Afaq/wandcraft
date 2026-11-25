@@ -1,4 +1,4 @@
-package com.wandcraft.datagen;
+package wandcraft.datagen;
 
 import net.fabricmc.fabric.api.client.datagen.v1.provider.FabricModelProvider;
 import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
@@ -32,9 +32,9 @@ public class ModelProvider extends FabricModelProvider {
         itemModelGenerator.generateFlatItem(ModItems.CRYSTAL, ModelTemplates.FLAT_ITEM);
 
         itemModelGenerator.generateFlatItem(ModItems.FIRE_PART, ModelTemplates.FLAT_ITEM);
-
         itemModelGenerator.generateFlatItem(ModItems.WATER_PART, ModelTemplates.FLAT_ITEM);
         itemModelGenerator.generateFlatItem(ModItems.HEAL_PART, ModelTemplates.FLAT_ITEM);
+        itemModelGenerator.generateFlatItem(ModItems.ELECTRO_PART, ModelTemplates.FLAT_ITEM);
 
         itemModelGenerator.generateFlatItem(ModItems.MELEE_PART, ModelTemplates.FLAT_ITEM);
         itemModelGenerator.generateFlatItem(ModItems.RANGE_PART, ModelTemplates.FLAT_ITEM);

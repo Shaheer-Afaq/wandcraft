@@ -44,6 +44,7 @@ public class SpellPot extends BaseEntityBlock {
                     case SPELL-> 6;
                     default -> 2;
                 })
+
         );
         registerDefaultState(stateDefinition.any()
                 .setValue(STAGE, PotStage.EMPTY)

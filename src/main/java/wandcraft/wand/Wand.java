@@ -1,6 +1,7 @@
 package wandcraft.wand;
 
 import net.minecraft.core.component.DataComponents;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
@@ -10,6 +11,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.component.CustomModelData;
 import net.minecraft.world.level.Level;
+import wandcraft.mod_registerers.ModAttachments;
 import wandcraft.mod_registerers.ModComponents;
 
 import java.util.List;
@@ -41,7 +43,7 @@ public class Wand extends Item {
         if (current == null) return InteractionResult.FAIL;
         if (!level.isClientSide()) {
             level.playSound(null, player.getX(), player.getY(), player.getZ(), SoundEvents.TRIAL_SPAWNER_OMINOUS_ACTIVATE, SoundSource.PLAYERS);
-
+            ModAttachments.spendEnergy((ServerPlayer) player, 1);
         };
         return InteractionResult.SUCCESS;
 

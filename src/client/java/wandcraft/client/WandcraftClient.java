@@ -18,6 +18,8 @@ import java.util.List;
 public class WandcraftClient implements ClientModInitializer {
 	@Override
 	public void onInitializeClient() {
+		HudRenderer.initialize();
+
 		BlockColorRegistry.register(List.of(new BlockTintSource() {
 			@Override
 			public int color(BlockState state) {

@@ -11,7 +11,6 @@ public enum SpellMod implements StringRepresentable {
     SPLASH("splash");
 
 
-
     private final String name;
 
     public static final Codec<SpellMod> CODEC = StringRepresentable.fromEnum(SpellMod::values);

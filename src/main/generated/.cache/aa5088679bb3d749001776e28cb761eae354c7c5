@@ -2,6 +2,7 @@
 89013473ab3dbe99c3b10d0ecbe6a31f8551f2ef assets/wandcraft/blockstates/crystal_ore.json
 04b0e0bf5a1dca3d1d545323474b8133bd7eed0c assets/wandcraft/items/crystal.json
 ab5506ebc29f250750128e98f56da3e3310678fa assets/wandcraft/items/crystal_ore.json
+99a8149862e7708d9b26d4815e8aea13d1915dd7 assets/wandcraft/items/electro_part.json
 55f80cc954f9b2a01fb0fff5f90ba45a0f064871 assets/wandcraft/items/fire_part.json
 dac594c4ecee1ce41958487fa6c27bfd37fa0eef assets/wandcraft/items/heal_part.json
 361e0f9f77d3e7f84351c558c0e4d38a4a3c10c0 assets/wandcraft/items/long_part.json
@@ -13,6 +14,7 @@ c1a6a1b0dc3d877b9c914b2ea963c8514de87ea7 assets/wandcraft/items/wand.json
 9b48fa43e9ca975ff5223f008953a1df7a45f293 assets/wandcraft/items/water_part.json
 4618e2c95d25eac345b181315c760938bcb684aa assets/wandcraft/models/block/crystal_ore.json
 98a9b78420b3cd2503191778d25102df3c6826d5 assets/wandcraft/models/item/crystal.json
+2df3ad4b9594533e26841d09cc2b7c9ec12c0f42 assets/wandcraft/models/item/electro_part.json
 3151063098df0d57e117dc4937155d43985bbb38 assets/wandcraft/models/item/fire_part.json
 19b9797492ca382d9f457894d7f12289f9957379 assets/wandcraft/models/item/heal_part.json
 2e2a0ad70f6d2d1b78ff89c5ed91f2f030189ea6 assets/wandcraft/models/item/long_part.json
