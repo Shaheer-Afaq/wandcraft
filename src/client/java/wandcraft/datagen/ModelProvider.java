@@ -42,6 +42,7 @@ public class ModelProvider extends FabricModelProvider {
 
         itemModelGenerator.generateFlatItem(ModItems.LONG_PART, ModelTemplates.FLAT_ITEM);
         itemModelGenerator.generateFlatItem(ModItems.STRONG_PART, ModelTemplates.FLAT_ITEM);
+        itemModelGenerator.generateFlatItem(ModItems.SPLASH_PART, ModelTemplates.FLAT_ITEM);
 
     }
 

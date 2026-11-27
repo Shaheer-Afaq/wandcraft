@@ -9,6 +9,7 @@ dac594c4ecee1ce41958487fa6c27bfd37fa0eef assets/wandcraft/items/heal_part.json
 496b1bcb0741bfe651e1e39deeed5f007f02ee65 assets/wandcraft/items/melee_part.json
 f7bad6183b4b729e1971b1a74d172aa25bf885b6 assets/wandcraft/items/range_part.json
 8007f10b169b483802ed241d144f9435dddc027a assets/wandcraft/items/self_part.json
+ff89c4305dad0f1339458ccae91f909d24f36f9a assets/wandcraft/items/splash_part.json
 3cf42ec939bbf6b9e5a6cbd379c88ea5200e7749 assets/wandcraft/items/strong_part.json
 c1a6a1b0dc3d877b9c914b2ea963c8514de87ea7 assets/wandcraft/items/wand.json
 9b48fa43e9ca975ff5223f008953a1df7a45f293 assets/wandcraft/items/water_part.json
@@ -21,5 +22,6 @@ c1a6a1b0dc3d877b9c914b2ea963c8514de87ea7 assets/wandcraft/items/wand.json
 517c80b176bd47a1cc25d1b0066367e9efd75857 assets/wandcraft/models/item/melee_part.json
 2aa6e00739c695ca440989e57bdf933e7e9bd9b4 assets/wandcraft/models/item/range_part.json
 b20631d425758df409339d9f698674f4a4aa1958 assets/wandcraft/models/item/self_part.json
+822d0170d7d19650f4d45ccc56df1615c614f990 assets/wandcraft/models/item/splash_part.json
 9d974fcfddc26eac68773f96bf44593d6f31f54e assets/wandcraft/models/item/strong_part.json
 0d2fdbd534f6174511a1c246512a93230278c5ac assets/wandcraft/models/item/water_part.json

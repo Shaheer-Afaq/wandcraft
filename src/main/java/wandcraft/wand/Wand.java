@@ -39,14 +39,21 @@ public class Wand extends Item {
             return InteractionResult.SUCCESS;
         }
 
-        StoredSpell current = spells.current();
-        if (current == null) return InteractionResult.FAIL;
-        if (!level.isClientSide()) {
-            level.playSound(null, player.getX(), player.getY(), player.getZ(), SoundEvents.TRIAL_SPAWNER_OMINOUS_ACTIVATE, SoundSource.PLAYERS);
-            ModAttachments.spendEnergy((ServerPlayer) player, 1);
+        StoredSpell spell = spells.current();
+
+        if (spell == null || !PlayerMagic.spendEnergy(player, spell.cost(), stack)) return InteractionResult.TRY_WITH_EMPTY_HAND;
+
+        if (player instanceof ServerPlayer serverPlayer) {
+            CastContext ctx = new CastContext(serverPlayer);
+            spell.mod().modifier().modify(ctx);
+            spell.type().delivery().deliver(ctx, target -> spell.spell().effect().apply(ctx, target));
+
+            level.playSound(null, serverPlayer.getX(), serverPlayer.getY(), serverPlayer.getZ(), SoundEvents.TRIAL_SPAWNER_OMINOUS_ACTIVATE, SoundSource.PLAYERS);
+
+            serverPlayer.getCooldowns().addCooldown(stack, ModAttachments.MAX_COOLDOWN);
         };
         return InteractionResult.SUCCESS;
-
     }
+
 
 }

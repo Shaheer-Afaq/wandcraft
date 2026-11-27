@@ -14,5 +14,9 @@ public record StoredSpell(Spell spell, SpellType type, SpellMod mod) {
             SpellMod.CODEC.fieldOf("mod").forGetter(StoredSpell::mod)
         ).apply(builder, StoredSpell::new)
     );
+
+    public float cost(){
+        return spell().cost() + type.cost() + mod().cost();
+    }
 }
 

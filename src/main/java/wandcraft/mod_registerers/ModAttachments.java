@@ -1,36 +1,23 @@
 package wandcraft.mod_registerers;
 
-import com.mojang.serialization.Codec;
 import net.fabricmc.fabric.api.attachment.v1.AttachmentRegistry;
 import net.fabricmc.fabric.api.attachment.v1.AttachmentSyncPredicate;
 import net.fabricmc.fabric.api.attachment.v1.AttachmentType;
-import net.minecraft.network.codec.ByteBufCodecs;
-import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.world.entity.player.Player;
 import wandcraft.Wandcraft;
+import wandcraft.wand.PlayerMagic;
 
 public class ModAttachments {
     public static final float MAX_ENERGY = 100f;
+    public static final int MAX_COOLDOWN = 60;
 
-    public static final AttachmentType<Float> ENERGY = AttachmentRegistry.create(
+    public static final AttachmentType<PlayerMagic> PLAYER_MAGIC = AttachmentRegistry.create(
             Wandcraft.id("example_string_attachment"),
             builder -> builder
-                    .initializer(()->MAX_ENERGY)
-                    .persistent(Codec.FLOAT)
-                    .syncWith(ByteBufCodecs.FLOAT, AttachmentSyncPredicate.targetOnly())
+                    .initializer(()->new PlayerMagic(MAX_ENERGY, 0))
+                    .persistent(PlayerMagic.CODEC)
+                    .syncWith(PlayerMagic.STREAM_CODEC, AttachmentSyncPredicate.targetOnly())
                     .copyOnDeath()
     );
-
-    public static float getEnergy(Player player){
-        return player.getAttachedOrCreate(ENERGY);
-    }
-
-    public static boolean spendEnergy(ServerPlayer player, float cost){
-        float e = getEnergy(player);
-        if (e < cost) return false;
-        player.setAttached(ModAttachments.ENERGY, e - cost);
-        return true;
-    }
 
     public static void initialize(){}
 
