@@ -13,6 +13,7 @@ import net.minecraft.world.item.component.CustomModelData;
 import net.minecraft.world.level.Level;
 import wandcraft.mod_registerers.ModAttachments;
 import wandcraft.mod_registerers.ModComponents;
+import wandcraft.spells.Spell;
 
 import java.util.List;
 
@@ -44,15 +45,18 @@ public class Wand extends Item {
         if (spell == null || !PlayerMagic.spendEnergy(player, spell.cost(), stack)) return InteractionResult.TRY_WITH_EMPTY_HAND;
 
         if (player instanceof ServerPlayer serverPlayer) {
-            CastContext ctx = new CastContext(serverPlayer);
-            spell.mod().modifier().modify(ctx);
-            spell.type().delivery().deliver(ctx, target -> spell.spell().effect().apply(ctx, target));
-
-            level.playSound(null, serverPlayer.getX(), serverPlayer.getY(), serverPlayer.getZ(), SoundEvents.TRIAL_SPAWNER_OMINOUS_ACTIVATE, SoundSource.PLAYERS);
-
             serverPlayer.getCooldowns().addCooldown(stack, ModAttachments.MAX_COOLDOWN);
+            castSpell(level, player, spell);
         };
         return InteractionResult.SUCCESS;
+    }
+
+    private void castSpell(Level level, Player player, StoredSpell spell) {
+        switch (spell.spell()) {
+            case FIRE -> {
+
+            }
+        }
     }
 
 

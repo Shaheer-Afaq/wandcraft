@@ -2,24 +2,21 @@ package wandcraft.spells;
 
 import com.mojang.serialization.Codec;
 import net.minecraft.util.StringRepresentable;
-import wandcraft.wand.CastContext.SpellModifier;
 
 public enum SpellMod implements StringRepresentable {
 
-    NONE("none", 0, ctx -> {}),
-    LONG("long", 3, ctx -> ctx.duration = 2f),
-    STRONG("strong", 3, ctx -> {}),
-    SPLASH("splash", 3, ctx -> {});
+    NONE("none", 0),
+    LONG("long", 3),
+    STRONG("strong", 3),
+    SPLASH("splash", 3);
 
-    SpellMod(String name, float cost, SpellModifier modifier) {
+    SpellMod(String name, float cost) {
         this.name = name;
         this.cost = cost;
-        this.modifier = modifier;
     }
 
     private final String name;
     private final float cost;
-    private final SpellModifier modifier;
 
     public static final Codec<SpellMod> CODEC = StringRepresentable.fromEnum(SpellMod::values);
 
@@ -29,7 +26,6 @@ public enum SpellMod implements StringRepresentable {
         return "item.wandcraft.mod." + name;
     }
 
-    public SpellModifier modifier() {return modifier;}
     @Override
     public String getSerializedName() {
         return name;

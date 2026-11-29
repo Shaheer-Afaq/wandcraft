@@ -17,7 +17,6 @@ import wandcraft.mod_registerers.ModComponents;
 import wandcraft.spells.Spell;
 import wandcraft.spells.SpellMod;
 import wandcraft.spells.SpellType;
-import wandcraft.wand.PlayerMagic;
 import wandcraft.wand.StoredSpell;
 import wandcraft.wand.Wand;
 import wandcraft.wand.WandSpells;
@@ -43,7 +42,6 @@ public class HudRenderer {
 
         final Identifier BAR_BG = Wandcraft.id("textures/gui/sprites/hud/energy_bar_bg.png");
         final Identifier BAR_FILL = Wandcraft.id("textures/gui/sprites/hud/energy_bar_fill.png");
-//        final Identifier BAR_COOLDOWN = Wandcraft.id("textures/gui/sprites/hud/energy_bar_fill.png");
 
         StoredSpell spell = player.getMainHandItem().getOrDefault(ModComponents.WAND_SPELLS, WandSpells.EMPTY).current();
         int color = ARGB.opaque(spell == null ? 0xFF8888FF : spell.spell().color());
@@ -57,12 +55,6 @@ public class HudRenderer {
 
         if (filled > 0) g.blit(RenderPipelines.GUI_TEXTURED, BAR_FILL, x, y, 0, 0, filled, h, w, h, color);
         if (cost > 0) g.blit(RenderPipelines.GUI_TEXTURED, BAR_FILL, x + filled, y, filled, 0, cost, h, w, h, costColor);
-
-
-        int cooldown = (int) (w * PlayerMagic.getCooldownLeft(player) / ModAttachments.MAX_COOLDOWN);
-
-//        g.fill();
-
 
         if (spell != null){
             Spell s = spell.spell();
