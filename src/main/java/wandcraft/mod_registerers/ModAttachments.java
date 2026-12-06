@@ -1,20 +1,21 @@
 package wandcraft.mod_registerers;
 
 import com.mojang.serialization.Codec;
-import io.netty.buffer.ByteBuf;
 import net.fabricmc.fabric.api.attachment.v1.AttachmentRegistry;
 import net.fabricmc.fabric.api.attachment.v1.AttachmentSyncPredicate;
 import net.fabricmc.fabric.api.attachment.v1.AttachmentType;
 import net.minecraft.network.codec.ByteBufCodecs;
-import net.minecraft.network.codec.StreamCodec;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.player.Player;
 import wandcraft.Wandcraft;
+import wandcraft.casting.data.DomeData;
 
 public class ModAttachments {
     public static final float MAX_ENERGY = 100f;
     public static final int MAX_COOLDOWN = 60;
 
     public static final AttachmentType<Float> ENERGY = AttachmentRegistry.create(
-            Wandcraft.id("example_string_attachment"),
+            Wandcraft.id("energy"),
             builder -> builder
                     .initializer(()->MAX_ENERGY)
                     .persistent(Codec.FLOAT)
@@ -22,6 +23,35 @@ public class ModAttachments {
                     .copyOnDeath()
     );
 
+    public static final AttachmentType<Long> COOLDOWN = AttachmentRegistry.create(
+            Wandcraft.id("cooldown"),
+            builder -> builder
+                    .initializer(()-> 0L)
+                    .persistent(Codec.LONG)
+                    .syncWith(ByteBufCodecs.LONG, AttachmentSyncPredicate.targetOnly())
+                    .copyOnDeath()
+    );
+
+    public static final AttachmentType<DomeData> DOME = AttachmentRegistry.create(
+            Wandcraft.id("dome"),
+            b -> b.syncWith(DomeData.STREAM_CODEC, AttachmentSyncPredicate.all())
+    );
+
+    public static void spendEnergy(Player player, float cost){
+        float e = player.getAttachedOrCreate(ENERGY);
+        player.setAttached(ENERGY, e - cost);
+    }
+
+    public static float getEnergy(Player player){
+        return player.getAttachedOrCreate(ENERGY);
+    }
+
+    public static long getCooldown(Player player){
+        return player.getAttachedOrCreate(COOLDOWN);
+    }
+    public static void resetCooldown(ServerPlayer player){
+        player.setAttached(COOLDOWN, player.level().getGameTime() + MAX_COOLDOWN);
+    }
     public static void initialize(){}
 
 }

@@ -19,7 +19,8 @@
 			"wandcraft.Wandcraft"
 		],
 		"client": [
-			"wandcraft.client.WandcraftClient"
+			"wandcraft.client.WandcraftClient",
+			"wandcraft.client.spell_renderers.DomeRenderer"
 		],
 		"fabric-datagen": [
           "wandcraft.datagen.DataGenerator"

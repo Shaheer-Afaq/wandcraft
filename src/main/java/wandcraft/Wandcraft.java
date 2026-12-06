@@ -11,6 +11,8 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.level.levelgen.GenerationStep;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import wandcraft.casting.SpellRegistry;
+import wandcraft.casting.SpellScheduler;
 import wandcraft.mod_registerers.*;
 
 public class Wandcraft implements ModInitializer {
@@ -27,6 +29,9 @@ public class Wandcraft implements ModInitializer {
 		ModComponents.initialize();
 		ModAttachments.initialize();
 		ModEvents.initialize();
+        ModEntities.initialize();
+		SpellScheduler.initialize();
+		SpellRegistry.initialize();
 
 		BiomeModifications.addFeature(
 				BiomeSelectors.foundInOverworld(),

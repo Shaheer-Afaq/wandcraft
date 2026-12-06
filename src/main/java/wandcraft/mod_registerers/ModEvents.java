@@ -1,9 +1,18 @@
 package wandcraft.mod_registerers;
 
+import net.fabricmc.fabric.api.entity.event.v1.ServerPlayerEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
+import net.fabricmc.fabric.api.event.player.ItemEvents;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.item.ItemStack;
+import wandcraft.wand.StoredSpell;
+import wandcraft.wand.Wand;
+import wandcraft.wand.WandSpells;
 
 import static wandcraft.mod_registerers.ModAttachments.MAX_ENERGY;
+import static wandcraft.wand.Wand.castSpell;
+import static wandcraft.wand.Wand.setSpells;
 
 public class ModEvents {
     public static void initialize(){
@@ -14,5 +23,10 @@ public class ModEvents {
                 if (energy < MAX_ENERGY) p.setAttached(ModAttachments.ENERGY, Math.min(energy + 0.5f, MAX_ENERGY));
             }
         });
+
+//        ItemEvents.USE.register((level, player, hand)->{
+//
+////            return InteractionResult.PASS;
+//        });
     }
 }

@@ -2,20 +2,26 @@ package wandcraft.wand;
 
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.sounds.SoundEvents;
-import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.ItemUseAnimation;
 import net.minecraft.world.item.component.CustomModelData;
 import net.minecraft.world.level.Level;
+import org.jspecify.annotations.NonNull;
+import wandcraft.casting.CastContext;
+import wandcraft.casting.SpellHandler;
+import wandcraft.casting.SpellRegistry;
 import wandcraft.mod_registerers.ModAttachments;
 import wandcraft.mod_registerers.ModComponents;
-import wandcraft.spells.Spell;
 
 import java.util.List;
+
+import static wandcraft.mod_registerers.ModAttachments.getCooldown;
+import static wandcraft.mod_registerers.ModAttachments.resetCooldown;
 
 public class Wand extends Item {
     public Wand(Properties properties) {
@@ -32,6 +38,7 @@ public class Wand extends Item {
     @Override
     public InteractionResult use(Level level, Player player, InteractionHand hand) {
         ItemStack stack = player.getItemInHand(hand);
+        if (!(stack.getItem() instanceof Wand)) return InteractionResult.PASS;
         WandSpells spells = stack.getOrDefault(ModComponents.WAND_SPELLS,  WandSpells.EMPTY);
 
         if (player.isShiftKeyDown()){
@@ -39,25 +46,33 @@ public class Wand extends Item {
             if (!level.isClientSide()) setSpells(stack, spells.next());
             return InteractionResult.SUCCESS;
         }
-
         StoredSpell spell = spells.current();
 
-        if (spell == null || !PlayerMagic.spendEnergy(player, spell.cost(), stack)) return InteractionResult.TRY_WITH_EMPTY_HAND;
+        if (spell == null || getCooldown(player) > level.getGameTime() || player.getAttachedOrCreate(ModAttachments.ENERGY) < spell.cost()) return InteractionResult.TRY_WITH_EMPTY_HAND;
 
         if (player instanceof ServerPlayer serverPlayer) {
-            serverPlayer.getCooldowns().addCooldown(stack, ModAttachments.MAX_COOLDOWN);
-            castSpell(level, player, spell);
+            if (!castSpell(serverPlayer, spell)) return InteractionResult.FAIL;
+            resetCooldown(serverPlayer);
         };
         return InteractionResult.SUCCESS;
+
+    }
+    public static boolean castSpell(ServerPlayer player, StoredSpell spell) {
+        SpellHandler handler = SpellRegistry.get(spell.spell(), spell.type());
+        if (handler == null) return false;
+        if (!handler.cast(new CastContext(player, spell.mod()))) return false;
+
+        ModAttachments.spendEnergy(player, spell.cost());
+        return true;
     }
 
-    private void castSpell(Level level, Player player, StoredSpell spell) {
-        switch (spell.spell()) {
-            case FIRE -> {
-
-            }
-        }
+    @Override
+    public @NonNull ItemUseAnimation getUseAnimation(final ItemStack itemStack) {
+        return ItemUseAnimation.SPEAR;
     }
-
+    @Override
+    public int getUseDuration(final ItemStack itemStack, final LivingEntity user) {
+        return 40;
+    }
 
 }

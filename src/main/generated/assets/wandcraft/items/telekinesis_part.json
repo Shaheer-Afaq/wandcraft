@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "wandcraft:item/heal_part"
+    "model": "wandcraft:item/telekinesis_part"
   }
 }

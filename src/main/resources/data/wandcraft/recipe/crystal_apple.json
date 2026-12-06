@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "###",
+    "#A#",
+    "###"
+  ],
+  "key": {
+    "#": "wandcraft:crystal",
+    "A": "minecraft:apple"
+  },
+  "result": {
+    "id": "wandcraft:crystal_apple"
+  }
+}

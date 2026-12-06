@@ -16,10 +16,10 @@ public class EnglishLangProvider extends FabricLanguageProvider {
     public void generateTranslations(HolderLookup.Provider holderLookup, TranslationBuilder translationBuilder) {
         translationBuilder.add("item.wandcraft.wand", "Wand");
         translationBuilder.add("item.wandcraft.crystal", "Crystal");
+        translationBuilder.add("item.wandcraft.crystal_apple", "Crystal Apple");
 
         translationBuilder.add("item.wandcraft.fire_part", "Fire Part");
-        translationBuilder.add("item.wandcraft.water_part", "Water Part");
-        translationBuilder.add("item.wandcraft.heal_part", "Heal Part");
+        translationBuilder.add("item.wandcraft.telekinesis_part", "Telekinesis Part");
         translationBuilder.add("item.wandcraft.electro_part", "Electro Part");
 
         translationBuilder.add("item.wandcraft.melee_part", "Melee Part");

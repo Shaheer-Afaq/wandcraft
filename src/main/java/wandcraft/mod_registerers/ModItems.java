@@ -10,6 +10,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
 import wandcraft.Wandcraft;
 import wandcraft.items.Crystal;
+import wandcraft.items.CrystalApple;
 import wandcraft.spells.*;
 import wandcraft.wand.Wand;
 
@@ -20,10 +21,10 @@ public class ModItems {
 
     public static final Item WAND = register("wand", Wand::new, new Item.Properties());
     public static final Item CRYSTAL = register("crystal", Crystal::new, new Item.Properties());
+    public static final Item CRYSTAL_APPLE = register("crystal_apple", CrystalApple::new, new Item.Properties());
 
     public static final Item FIRE_PART = register("fire_part", props -> new SpellPart(props, Spell.FIRE), new Item.Properties());
-    public static final Item WATER_PART = register("water_part", props -> new SpellPart(props, Spell.WATER), new Item.Properties());
-    public static final Item HEAL_PART = register("heal_part", props -> new SpellPart(props, Spell.HEAL), new Item.Properties());
+    public static final Item TELEKINESIS_PART = register("telekinesis_part", props -> new SpellPart(props, Spell.TELEKINESIS), new Item.Properties());
     public static final Item ELECTRO_PART = register("electro_part", props -> new SpellPart(props, Spell.ELECTRO), new Item.Properties());
 
     public static final Item MELEE_PART = register("melee_part", props -> new SpellTypePart(props, SpellType.MELEE), new Item.Properties());
@@ -38,8 +39,7 @@ public class ModItems {
         return switch (spell){
             case NONE -> Items.AIR;
             case FIRE -> FIRE_PART;
-            case WATER -> WATER_PART;
-            case HEAL -> HEAL_PART;
+            case TELEKINESIS -> TELEKINESIS_PART;
             case ELECTRO -> ELECTRO_PART;
         };
     }
@@ -72,10 +72,10 @@ public class ModItems {
         CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.COMBAT).register((creativeTab) -> {
             creativeTab.accept(WAND);
             creativeTab.accept(CRYSTAL);
+            creativeTab.accept(CRYSTAL_APPLE);
 
             creativeTab.accept(FIRE_PART);
-            creativeTab.accept(WATER_PART);
-            creativeTab.accept(HEAL_PART);
+            creativeTab.accept(TELEKINESIS_PART);
             creativeTab.accept(ELECTRO_PART);
 
             creativeTab.accept(MELEE_PART);

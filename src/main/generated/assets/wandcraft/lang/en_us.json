@@ -2,9 +2,9 @@
   "block.wandcraft.crystal_ore": "Crystal Ore",
   "block.wandcraft.spell_pot": "Spell Pot",
   "item.wandcraft.crystal": "Crystal",
+  "item.wandcraft.crystal_apple": "Crystal Apple",
   "item.wandcraft.electro_part": "Electro Part",
   "item.wandcraft.fire_part": "Fire Part",
-  "item.wandcraft.heal_part": "Heal Part",
   "item.wandcraft.long_part": "Long Part",
   "item.wandcraft.melee_part": "Melee Part",
   "item.wandcraft.mod.long": "Long 🕑",
@@ -20,10 +20,10 @@
   "item.wandcraft.spell.water": "Water 💧",
   "item.wandcraft.splash_part": "Splash Part",
   "item.wandcraft.strong_part": "Strong Part",
+  "item.wandcraft.telekinesis_part": "Telekinesis Part",
   "item.wandcraft.type.melee": "Melee 👊",
   "item.wandcraft.type.none": "None ❌",
   "item.wandcraft.type.range": "Range 🏹",
   "item.wandcraft.type.self": "Self 👤",
-  "item.wandcraft.wand": "Wand",
-  "item.wandcraft.water_part": "Water Part"
+  "item.wandcraft.wand": "Wand"
 }

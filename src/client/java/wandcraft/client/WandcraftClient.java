@@ -5,13 +5,17 @@ import net.fabricmc.fabric.api.client.rendering.v1.BlockColorRegistry;
 import net.minecraft.client.color.block.BlockTintSource;
 import net.minecraft.client.renderer.block.BlockAndTintGetter;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderers;
+import net.minecraft.client.renderer.entity.EntityRenderers;
+import net.minecraft.client.renderer.entity.ThrownItemRenderer;
 import net.minecraft.core.BlockPos;
 import net.minecraft.util.ARGB;
 import net.minecraft.world.level.block.state.BlockState;
-import wandcraft.client.spellpot_renders.SpellPotRenderer;
+import wandcraft.client.spell_renderers.DomeRenderer;
+import wandcraft.client.spellpot_renderers.SpellPotRenderer;
 import wandcraft.mod_registerers.ModBlockEntities;
 import wandcraft.mod_registerers.ModBlocks;
 import wandcraft.blocks.SpellPot;
+import wandcraft.mod_registerers.ModEntities;
 
 import java.util.List;
 
@@ -19,6 +23,8 @@ public class WandcraftClient implements ClientModInitializer {
 	@Override
 	public void onInitializeClient() {
 		HudRenderer.initialize();
+		RenderEvents.initialize();
+
 
 		BlockColorRegistry.register(List.of(new BlockTintSource() {
 			@Override
@@ -33,5 +39,7 @@ public class WandcraftClient implements ClientModInitializer {
 		}), ModBlocks.SPELL_POT);
 
 		BlockEntityRenderers.register(ModBlockEntities.SPELL_POT_ENTITY, SpellPotRenderer::new);
+
+		EntityRenderers.register(ModEntities.SPELL_PROJECTILE, context -> new ThrownItemRenderer<>(context, 2, true));
 	}
 }

@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "wandcraft:item/water_part"
+    "layer0": "wandcraft:item/fire_projectile"
   }
 }
