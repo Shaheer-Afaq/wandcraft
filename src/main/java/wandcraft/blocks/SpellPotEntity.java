@@ -39,7 +39,7 @@ public class SpellPotEntity extends BlockEntity {
     private SpellMod mod = SpellMod.NONE;
     private boolean brewReady = false;
     private int brewTicks = 0;
-    private final int brewTime = 160;
+    private final int brewTime = 80;
 
     private float animTime = 0;
 

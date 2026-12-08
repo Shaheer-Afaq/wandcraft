@@ -10,7 +10,7 @@ import net.minecraft.client.renderer.entity.ThrownItemRenderer;
 import net.minecraft.core.BlockPos;
 import net.minecraft.util.ARGB;
 import net.minecraft.world.level.block.state.BlockState;
-import wandcraft.client.spell_renderers.DomeRenderer;
+import wandcraft.client.spell_renderers.DomeParticles;
 import wandcraft.client.spellpot_renderers.SpellPotRenderer;
 import wandcraft.mod_registerers.ModBlockEntities;
 import wandcraft.mod_registerers.ModBlocks;
@@ -22,9 +22,8 @@ import java.util.List;
 public class WandcraftClient implements ClientModInitializer {
 	@Override
 	public void onInitializeClient() {
-		HudRenderer.initialize();
-		RenderEvents.initialize();
-
+		WandHudRenderer.initialize();
+		DomeParticles.initialize();
 
 		BlockColorRegistry.register(List.of(new BlockTintSource() {
 			@Override

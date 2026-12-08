@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " # ",
+    "#C#",
+    "OcO"
+  ],
+  "key": {
+    "#": "minecraft:blaze_powder",
+    "C": "wandcraft:crystal",
+    "O": "minecraft:obsidian",
+    "c": "minecraft:coal"
+  },
+  "result": {
+    "id": "wandcraft:fire_part",
+    "count": 2
+  }
+}

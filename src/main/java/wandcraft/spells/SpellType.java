@@ -22,7 +22,7 @@ public enum SpellType implements StringRepresentable {
 
     public float cost() {return cost;}
     public String getKey() {
-        return "item.wandcraft.type." + name;
+        return "hud.wandcraft.type." + name;
     }
 
     @Override

@@ -2,7 +2,6 @@ package wandcraft.client;
 
 import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.VanillaHudElements;
-import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
@@ -11,7 +10,6 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.ARGB;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import wandcraft.Wandcraft;
 import wandcraft.items.CrystalApple;
@@ -26,7 +24,7 @@ import wandcraft.wand.WandSpells;
 
 import static wandcraft.mod_registerers.ModAttachments.*;
 
-public class HudRenderer {
+public class WandHudRenderer {
 
     public static void initialize() {
         HudElementRegistry.replaceElement(VanillaHudElements.INFO_BAR, original -> (graphics, delta) -> {
@@ -39,7 +37,6 @@ public class HudRenderer {
             drawWandInfo(graphics, player);
         });
     }
-
 
     private static void drawWandInfo(GuiGraphicsExtractor g, Player player){
         int w = 182, h = 5;

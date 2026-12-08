@@ -60,7 +60,7 @@ public class Wand extends Item {
     public static boolean castSpell(ServerPlayer player, StoredSpell spell) {
         SpellHandler handler = SpellRegistry.get(spell.spell(), spell.type());
         if (handler == null) return false;
-        if (!handler.cast(new CastContext(player, spell.mod()))) return false;
+        if (!handler.cast(new CastContext(player, spell.spell(), spell.type(), spell.mod()))) return false;
 
         ModAttachments.spendEnergy(player, spell.cost());
         return true;

@@ -2,25 +2,22 @@ package wandcraft.casting;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleOptions;
-import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvent;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.projectile.ProjectileUtil;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.EntityHitResult;
 import net.minecraft.world.phys.Vec3;
-import org.apache.logging.log4j.core.jmx.Server;
 
 import java.util.List;
 import java.util.function.BiConsumer;
 import java.util.function.Consumer;
-import java.util.logging.Level;
 
 public class CastUtils {
     public static LivingEntity getTargetInRange(LivingEntity looker, int range){
@@ -37,7 +34,7 @@ public class CastUtils {
         return hit != null && hit.getEntity() instanceof LivingEntity target? target : null;
     }
 
-    public static void summonParticleCylinder(ServerLevel level, Vec3 pos, float height, float radius, int count, boolean hollow, List<ParticleOptions> particles){
+    public static void sendParticleCylinder(ServerLevel level, Vec3 pos, float height, float radius, int count, boolean hollow, List<ParticleOptions> particles){
         RandomSource random = level.getRandom();
 
         for (int i = 0; i < count; i++){
@@ -49,6 +46,29 @@ public class CastUtils {
 
             ParticleOptions particle = particles.get(random.nextInt(particles.size()));
             level.sendParticles(particle, x, y, z, 1, 0, 0, 0, 0);
+        }
+    }
+
+    public static void addParticleSphere(Level level, Vec3 center, float radius, int count, Vec3 speed, List<ParticleOptions> particles){
+        RandomSource random = level.getRandom();
+
+        for (int  i = 0; i < count; i++) {
+            double theta = random.nextDouble() * Math.PI * 2;
+            double y = random.nextDouble() * 2 - 1 ;
+            double r = Math.sqrt(1 - y * y);
+            double x =  Math.cos(theta) * r;
+            double z = Math.sin(theta) * r;
+
+            double dist = Math.cbrt((float) random.nextDouble()) * radius;
+            double X = center.x + x * dist;
+            double Y = center.y + y * dist;
+            double Z = center.z + z * dist;
+
+            if (level instanceof ServerLevel serverLevel) {
+                serverLevel.sendParticles(particles.get(random.nextInt(particles.size())), true, false, X, Y, Z, 0, x, y, z, 0.1);
+            } else {
+                level.addParticle(particles.get(random.nextInt(particles.size())), X, Y, Z, speed.x, speed.y, speed.z);
+            }
         }
     }
 
@@ -76,7 +96,32 @@ public class CastUtils {
     }
 
     public static AABB getHitboxAround(Vec3 pos, float radius) {
-        return new AABB(pos.x - radius, pos.y - radius, pos.z - radius,
-                        pos.x + radius, pos.y + radius, pos.z + radius);
+        return new AABB(pos, pos).inflate(radius);
+    }
+
+    public static void forEachEntityInRadius(ServerLevel level, LivingEntity except, Vec3 center, float radius, Consumer<LivingEntity> consumer) {
+        float radiusSqr = radius * radius;
+        for (LivingEntity entity: level.getEntitiesOfClass(LivingEntity.class, getHitboxAround(center, radius))){
+            if (entity == except || entity.isSpectator() || !entity.isAlive()) continue;
+            if (entity.getBoundingBox().distanceToSqr(center) > radiusSqr) continue;
+            consumer.accept(entity);
+        }
+    }
+
+    public static LivingEntity getNearestEntity(ServerLevel level, LivingEntity except, Vec3 center, float radius){
+        LivingEntity nearest = null;
+        double radiusSqr = radius * radius;
+        double nearestDistSqr = radiusSqr;
+
+        for (LivingEntity entity: level.getEntitiesOfClass(LivingEntity.class, getHitboxAround(center, radius))){
+            if (entity == except || entity.isSpectator() || !entity.isAlive()) continue;
+
+            double distSqr = entity.getBoundingBox().distanceToSqr(center);
+            if (distSqr < nearestDistSqr) {
+                nearest = entity;
+                nearestDistSqr = distSqr;
+            }
+        }
+        return nearest;
     }
 }

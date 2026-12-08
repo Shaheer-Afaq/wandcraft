@@ -1,9 +1,12 @@
 package wandcraft.casting.spells;
 
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.particles.ColorParticleOption;
 import net.minecraft.core.particles.DustParticleOptions;
+import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.sounds.SoundEvents;
+import net.minecraft.util.ARGB;
 import net.minecraft.util.Mth;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
@@ -25,6 +28,7 @@ import wandcraft.spells.SpellType;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.function.Consumer;
 
 import static wandcraft.casting.CastUtils.*;
 
@@ -41,16 +45,16 @@ public class FireSpells {
         if (target == null) return false;
 
         SpellScheduler.start(ctx, ctx.isLong? 80: 40, 5,
-                (c, age)->{
+                c->{
                     Vec3 pos = target.position().add(new Vec3(0, 10, 0));
 
                     float scale = Mth.lerp(target.getRandom().nextFloat(), 2, 6) ;
-                    summonParticleCylinder(c.level, pos, 0.5f, 3, 80, false,
+                    sendParticleCylinder(c.level, pos, 0.5f, 3, 80, false,
                             List.of(ParticleTypes.FLAME, ParticleTypes.SMOKE,
                                     new DustParticleOptions(0xff7f00, scale),
                                     new DustParticleOptions(0xffd400, scale)
                             ));
-                    if (age % 15 == 0){
+                    if (c.age % 15 == 0){
                         spawnFireBall(ctx, pos, new Vec3(0, -1, 0), 2);
                     }
                 }, c->{});
@@ -59,21 +63,52 @@ public class FireSpells {
     }
     private static boolean range(CastContext ctx){
         SpellScheduler.start(ctx, ctx.isLong? 60: 30, 10,
-                (c, age)->{
-                    spawnFireBall(c, c.caster.getEyePosition(), ctx.caster.getHeadLookAngle(), c.isStrong? 1.6f: 1);
-                }, c->{});
+                c-> spawnFireBall(c, c.caster.getEyePosition(), ctx.caster.getHeadLookAngle(), c.isStrong? 1.6f: 1), c->{});
 
         return true;
     }
     private static boolean self(CastContext ctx){
         if (ctx.caster.getAttached(ModAttachments.DOME) != null) return false;
-        int duration = ctx.isLong? 120: 60;
-        ctx.caster.setAttached(ModAttachments.DOME, new DomeData(2, 0x99ea8d02));
+        int duration = ctx.isLong? 160: 100;
         ctx.caster.addEffect(new MobEffectInstance(MobEffects.FIRE_RESISTANCE, duration));
+
+        DomeData data = new DomeData(1, 0xff7b00, ctx.level.getGameTime(), duration);
+        ctx.caster.setAttached(ModAttachments.DOME, data);
+
         SpellScheduler.start(ctx, duration, 1,
-                (c, age) -> {
+                c -> {
+                    float radius = data.radius() * (1 + c.age * 0.025f);
+                    float damage = (float) c.age / ctx.totalTicks * (c.isStrong ? 8 : 4);
+                    Vec3 center = c.caster.getBoundingBox().getCenter();
+
+                    Consumer<LivingEntity> hit = (e) -> {
+                        e.hurtServer(c.level, c.level.damageSources().playerAttack(c.caster), damage);
+                        Vec3 pos = e.getBoundingBox().getCenter();
+                        e.setRemainingFireTicks(10);
+                        c.level.sendParticles(ParticleTypes.LAVA, pos.x, pos.y, pos.z, 5, 0.5, 0.5, 0.5, 0.05);
+                    };
+
+//                    System.out.println(damage);
+
+                    if (c.isSplash) {
+                        forEachEntityInRadius(c.level, c.caster, center, radius, hit);
+                    } else {
+                        LivingEntity e = getNearestEntity(c.level, c.caster, center, radius);
+                        if (e != null) hit.accept(e);
+                    }
+
+
                 }, c->{
+                    Vec3 center = c.caster.getBoundingBox().getCenter();
+                    float radius = data.radius() * (1 + c.age * 0.025f);
+
                     c.caster.setAttached(ModAttachments.DOME, null);
+                    playSound(c.level, center, SoundEvents.GENERIC_EXPLODE.value(), 1, 1.5f, 0.4f, 0.8f);
+                    List<ParticleOptions> particles = List.of(
+                            ParticleTypes.FLAME
+                    );
+                    addParticleSphere(c.level, center, radius, 20, Vec3.ZERO, particles);
+                    c.level.sendParticles(ColorParticleOption.create(ParticleTypes.FLASH, ARGB.multiplyAlpha(data.color(), 0.7f)), true, false, center.x, center.y, center.z, (int) (radius * 3), radius, radius, radius, 0);
                 });
         return true;
     }
@@ -86,15 +121,17 @@ public class FireSpells {
                 List<Entity> entities = new ArrayList<>();
 
                 if (ctx.isSplash) {
-                    entities = ctx.level.getEntities(ctx.caster, getHitboxAround(hitPos, 3f));
-                } else if (hitResult instanceof EntityHitResult entityHitResult){
-                    entities.add(entityHitResult.getEntity());
+                    entities = ctx.level.getEntities(null, getHitboxAround(hitPos, 3f));
+                } else {
+                    entities.add(getNearestEntity(ctx.level, null, hitPos, 0.5f));
                 }
 
                 for (Entity entity : entities){
+                    if (entity == null) continue;
+                    entity.push(entity.position().subtract(hitPos).normalize().scale(projectile.getDeltaMovement().length()));
+                    if (entity == ctx.caster) continue;
                     entity.igniteForSeconds(2);
-                    entity.hurtServer(ctx.level, ctx.level.damageSources().explosion(entity, ctx.caster), ctx.isStrong? 10f: 6f);
-                    entity.push(entity.position().subtract(hitPos).normalize().scale(projectile.getDeltaMovement().length() * 0.2));
+                    entity.hurtServer(ctx.level, ctx.level.damageSources().explosion(entity, ctx.caster), ctx.isStrong? 20f: 10f);
                 }
 
                 playSound(ctx.level, hitPos, SoundEvents.DRAGON_FIREBALL_EXPLODE, 2f, 2f, 0.7f, 1.5f);
@@ -112,7 +149,7 @@ public class FireSpells {
             {
                 sendRandomParticle(ctx.level, projectile.position(), 0.3, 1, 0.3, 20,
                         List.of(
-                                ParticleTypes.FLAME,
+                                ParticleTypes.TRIAL_SPAWNER_DETECTED_PLAYER,
                                 new DustParticleOptions(0xff7f00, 1.4f)
                         ));
                 sendRandomParticle(ctx.level, projectile.position(), 0.3, 1, 0.3, 10,

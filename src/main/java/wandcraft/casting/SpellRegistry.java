@@ -1,6 +1,7 @@
 package wandcraft.casting;
 
 import wandcraft.casting.spells.FireSpells;
+import wandcraft.casting.spells.LevitationSpells;
 import wandcraft.spells.Spell;
 import wandcraft.spells.SpellType;
 
@@ -15,6 +16,7 @@ public class SpellRegistry {
 
     public static void initialize(){
         FireSpells.register();
+        LevitationSpells.register();
     }
 
     public static SpellHandler get(Spell spell, SpellType type) {

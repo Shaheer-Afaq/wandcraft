@@ -24,7 +24,7 @@ public class ModItems {
     public static final Item CRYSTAL_APPLE = register("crystal_apple", CrystalApple::new, new Item.Properties());
 
     public static final Item FIRE_PART = register("fire_part", props -> new SpellPart(props, Spell.FIRE), new Item.Properties());
-    public static final Item TELEKINESIS_PART = register("telekinesis_part", props -> new SpellPart(props, Spell.TELEKINESIS), new Item.Properties());
+    public static final Item LEVITATION_PART = register("levitation_part", props -> new SpellPart(props, Spell.LEVITATION), new Item.Properties());
     public static final Item ELECTRO_PART = register("electro_part", props -> new SpellPart(props, Spell.ELECTRO), new Item.Properties());
 
     public static final Item MELEE_PART = register("melee_part", props -> new SpellTypePart(props, SpellType.MELEE), new Item.Properties());
@@ -39,7 +39,7 @@ public class ModItems {
         return switch (spell){
             case NONE -> Items.AIR;
             case FIRE -> FIRE_PART;
-            case TELEKINESIS -> TELEKINESIS_PART;
+            case LEVITATION -> LEVITATION_PART;
             case ELECTRO -> ELECTRO_PART;
         };
     }
@@ -75,7 +75,7 @@ public class ModItems {
             creativeTab.accept(CRYSTAL_APPLE);
 
             creativeTab.accept(FIRE_PART);
-            creativeTab.accept(TELEKINESIS_PART);
+            creativeTab.accept(LEVITATION_PART);
             creativeTab.accept(ELECTRO_PART);
 
             creativeTab.accept(MELEE_PART);

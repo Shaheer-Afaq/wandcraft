@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "wandcraft:item/telekinesis_part"
+    "model": "wandcraft:item/levitation_part"
   }
 }

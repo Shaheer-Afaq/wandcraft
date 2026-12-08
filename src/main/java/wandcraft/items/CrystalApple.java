@@ -1,5 +1,6 @@
 package wandcraft.items;
 
+import net.minecraft.core.particles.DustParticleOptions;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -35,8 +36,8 @@ public class CrystalApple extends Item {
         ItemStack result = super.finishUsingItem(itemStack, level, entity);
         if (entity instanceof ServerPlayer player ){
             player.setAttached(ModAttachments.ENERGY, Math.min(getEnergy(player) + 25f, MAX_ENERGY));
-            ((ServerLevel) level).sendParticles(ParticleTypes.END_ROD,
-                    player.getX(), player.getY() + 1, player.getZ(), 12, 0.4, 0.5, 0.4, 0.02);
+            ((ServerLevel) level).sendParticles(new DustParticleOptions(0x45eaf9, 1),
+                    player.getX(), player.getY() + 1, player.getZ(), 20, 0.4, 0.5, 0.4, 0.02);
             level.playSound(null, player.blockPosition(), SoundEvents.ALLAY_ITEM_GIVEN,  SoundSource.PLAYERS, 1.5F, 1.2F);
         }
         return result;

@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "wandcraft:item/telekinesis_part"
+    "layer0": "wandcraft:item/levitation_part"
   }
 }

@@ -6,7 +6,7 @@ import net.minecraft.util.StringRepresentable;
 public enum Spell implements StringRepresentable {
     NONE("none", 0x3A4A5C, 0),
     FIRE("fire", 0xFF7A1A, 20),
-    TELEKINESIS("health", 0xef4a4a, 5),
+    LEVITATION("levitation", 0xc1fcff, 10),
     ELECTRO("electro", 0xB26BFF, 5);
 
     Spell(String name, int color, float cost) {
@@ -23,7 +23,7 @@ public enum Spell implements StringRepresentable {
 
 
     public String getKey() {
-        return "item.wandcraft.spell." + name;
+        return "hud.wandcraft.spell." + name;
     }
     public int color() { return color; }
     public float cost() { return cost; }

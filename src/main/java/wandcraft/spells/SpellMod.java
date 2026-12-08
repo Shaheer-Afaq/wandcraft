@@ -23,7 +23,7 @@ public enum SpellMod implements StringRepresentable {
     public float cost() {return cost;}
 
     public String getKey() {
-        return "item.wandcraft.mod." + name;
+        return "hud.wandcraft.mod." + name;
     }
 
     @Override
