@@ -6,6 +6,7 @@ import net.minecraft.core.particles.DustParticleOptions;
 import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.ARGB;
 import net.minecraft.util.Mth;
 import net.minecraft.world.effect.MobEffectInstance;
@@ -72,7 +73,7 @@ public class FireSpells {
         int duration = ctx.isLong? 160: 100;
         ctx.caster.addEffect(new MobEffectInstance(MobEffects.FIRE_RESISTANCE, duration));
 
-        DomeData data = new DomeData(1, 0xff7b00, ctx.level.getGameTime(), duration);
+        DomeData data = new DomeData(1, 0xff7b00, ctx.spell, ctx.level.getGameTime(), duration, 0.1f, 0.05f);
         ctx.caster.setAttached(ModAttachments.DOME, data);
 
         SpellScheduler.start(ctx, duration, 1,
@@ -84,7 +85,7 @@ public class FireSpells {
                     Consumer<LivingEntity> hit = (e) -> {
                         e.hurtServer(c.level, c.level.damageSources().playerAttack(c.caster), damage);
                         Vec3 pos = e.getBoundingBox().getCenter();
-                        e.setRemainingFireTicks(10);
+                        e.igniteForSeconds(0.5f);
                         c.level.sendParticles(ParticleTypes.LAVA, pos.x, pos.y, pos.z, 5, 0.5, 0.5, 0.5, 0.05);
                     };
 
@@ -97,10 +98,19 @@ public class FireSpells {
                         if (e != null) hit.accept(e);
                     }
 
+                    if (c.age % 3 == 0) c.level.playSound(null, center.x, center.y, center.z, SoundEvents.FIRECHARGE_USE, SoundSource.PLAYERS, 0.4f, c.progress() * 0.5f + 0.5f);
+                    if (c.age % 5 == 0) c.level.playSound(null, center.x, center.y, center.z, SoundEvents.FIRE_EXTINGUISH, SoundSource.PLAYERS, 0.3f, c.progress() * 0.5f + 0.5f);
+                    if (c.age % 4 == 0) c.level.playSound(null, center.x, center.y, center.z, SoundEvents.FIRE_AMBIENT, SoundSource.PLAYERS, 1f, c.progress() * 0.5f + 0.5f);
+//
 
                 }, c->{
                     Vec3 center = c.caster.getBoundingBox().getCenter();
                     float radius = data.radius() * (1 + c.age * 0.025f);
+
+                    forEachEntityInRadius(c.level, c.caster, center, radius, e -> {
+                        e.hurtServer(c.level, c.level.damageSources().explosion(null, c.caster), c.isStrong? 16: 8);
+                        e.igniteForSeconds(4);
+                    });
 
                     c.caster.setAttached(ModAttachments.DOME, null);
                     playSound(c.level, center, SoundEvents.GENERIC_EXPLODE.value(), 1, 1.5f, 0.4f, 0.8f);
@@ -115,8 +125,18 @@ public class FireSpells {
 
     public static void spawnFireBall(CastContext ctx, Vec3 pos, Vec3 dir, float speed){
         SpellProjectileEntity fireball = new SpellProjectileEntity(ModEntities.SPELL_PROJECTILE, ctx.level);
-        fireball.init(ctx, Spell.FIRE, 1f, (hitResult, projectile) -> //onHit
+        fireball.init(ctx, Spell.FIRE, false, projectile -> //onTick
             {
+                sendRandomParticle(ctx.level, projectile.position(), 0.3, 1, 0.3, 20,
+                        List.of(
+                                ParticleTypes.TRIAL_SPAWNER_DETECTED_PLAYER,
+                                new DustParticleOptions(0xff7f00, 1.4f)
+                        ));
+                sendRandomParticle(ctx.level, projectile.position(), 0.3, 1, 0.3, 10,
+                        List.of(
+                                ParticleTypes.SMOKE
+                        ));
+            }, (hitResult, projectile) -> {
                 Vec3 hitPos = hitResult.getLocation();
                 List<Entity> entities = new ArrayList<>();
 
@@ -144,18 +164,6 @@ public class FireSpells {
 
                    ctx.level.setBlockAndUpdate(blockPos, blocks.get(ctx.level.getRandom().nextInt(blocks.size())).defaultBlockState());
                 });
-            },
-                projectile -> //onTick
-            {
-                sendRandomParticle(ctx.level, projectile.position(), 0.3, 1, 0.3, 20,
-                        List.of(
-                                ParticleTypes.TRIAL_SPAWNER_DETECTED_PLAYER,
-                                new DustParticleOptions(0xff7f00, 1.4f)
-                        ));
-                sendRandomParticle(ctx.level, projectile.position(), 0.3, 1, 0.3, 10,
-                        List.of(
-                                ParticleTypes.SMOKE
-                        ));
             }
         );
 

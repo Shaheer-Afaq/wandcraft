@@ -1,8 +1,6 @@
 package wandcraft.casting.spells;
 
 import net.minecraft.core.particles.ParticleTypes;
-import net.minecraft.network.protocol.game.ClientboundSetEntityMotionPacket;
-import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.LivingEntity;
@@ -10,12 +8,18 @@ import net.minecraft.world.phys.Vec3;
 import wandcraft.casting.CastContext;
 import wandcraft.casting.SpellRegistry;
 import wandcraft.casting.SpellScheduler;
+import wandcraft.casting.data.DomeData;
+import wandcraft.casting.entities.SpellProjectileEntity;
+import wandcraft.mod_registerers.ModEntities;
 import wandcraft.spells.Spell;
 import wandcraft.spells.SpellType;
 
-import static wandcraft.casting.CastUtils.getTargetInRange;
-import static wandcraft.casting.CastUtils.playSound;
+import java.util.concurrent.atomic.AtomicBoolean;
+import java.util.concurrent.atomic.AtomicReference;
+
+import static wandcraft.casting.CastUtils.*;
 import static wandcraft.casting.SpellScheduler.endCast;
+import static wandcraft.mod_registerers.ModAttachments.DOME;
 
 public class LevitationSpells {
 
@@ -27,43 +31,110 @@ public class LevitationSpells {
 
     private static boolean melee(CastContext ctx){
         LivingEntity target = getTargetInRange(ctx.caster, 4);
-        if (target == null) return false;
+        if (target == null || target.getAttached(DOME) != null) return false;
 
-        SpellScheduler.start(ctx, ctx.isLong? 140: 80, 1,
+        int duration = ctx.isLong? 240: 180;
+        float bubbleRadius = 1.5f;
+        int releaseAfter = 15;
+        LevitationGroup group = new LevitationGroup(ctx, target, bubbleRadius, releaseAfter);
+
+        SpellScheduler.start(ctx, duration, 1,
             c->{
-                double dist = c.caster.position().distanceTo(target.position());
-                if (dist > 12) endCast(c);
+                Vec3 from = c.caster.getBoundingBox().getCenter();
+                Vec3 to = from.add(c.caster.getHeadLookAngle().scale(c.isStrong? 8: 4));
 
-                Vec3 eyePos = c.caster.getEyePosition();
-                Vec3 targetPos = eyePos.add(c.caster.getHeadLookAngle().scale(c.isStrong? 8: 4));
-                Vec3 offset = targetPos.subtract(target.position());
+                if (!group.ensureMainTarget(to, c.ticksLeft())) {endCast(c); return;}
+                if (c.caster.position().distanceTo(group.getTarget().position()) > 12) {endCast(c); return;}
 
-                if (offset.length() > 2) offset = offset.normalize().scale(2f);
-                target.setDeltaMovement(offset);
-                if (target instanceof ServerPlayer player) player.connection.send(new ClientboundSetEntityMotionPacket(player));
-                target.resetFallDistance();
-                target.setNoGravity(true);
+                if (c.isSplash) group.grab(to, bubbleRadius);
+                group.pullAll(to, 3);
+                if (c.isSplash) group.releaseStuck(to, bubbleRadius, releaseAfter);
 
-                Vec3 ray = target.getBoundingBox().getCenter().subtract(eyePos);
-                double spacing = 0.4;
-                int points = (int) (ray.length() / spacing);
-
-                if (ctx.age % 4 == 0) c.level.playSound(null, eyePos.x, eyePos.y, eyePos.z, SoundEvents.BEACON_POWER_SELECT, SoundSource.PLAYERS, 1, c.progress() * 0.8f + 0.8f);
-
-                for (int i = 4; i <= points; i++) {
-                    Vec3 pos = eyePos.add(ray.normalize().scale(spacing).scale(i));
-                    c.level.sendParticles(ParticleTypes.ELECTRIC_SPARK, pos.x, pos.y, pos.z, 1, 0.1, 0.1, 0.1, 0);
-                }
+                sendParticleRay(c.level, from, target.getBoundingBox().getCenter(), 0.2f, 2, ParticleTypes.ELECTRIC_SPARK);
+                if (ctx.age % 4 == 0) c.level.playSound(null, from.x, from.y, from.z, SoundEvents.BEACON_POWER_SELECT, SoundSource.PLAYERS, 1, c.progress() * 0.8f + 0.8f);
             },
-            c->{
-                target.setNoGravity(false);
-                Vec3 pos = target.position();
-                c.level.sendParticles(ParticleTypes.CAMPFIRE_COSY_SMOKE, pos.x, pos.y, pos.z, 20, 0.3, 0.3, 0.3, 0.01);
-            }
+                c-> group.releaseAll()
         );
         return true;
     }
+
     private static boolean range(CastContext ctx){
+        int searchDuration = ctx.isStrong? 60: 20;
+        int holdDuration = ctx.isLong? 160: 80;
+        float bubbleRadius = 1f;
+        float searchRadius = 2f;
+
+        AtomicReference<LivingEntity> hit = new AtomicReference<>();
+        SpellProjectileEntity glowOrb = new SpellProjectileEntity(ModEntities.INVISIBLE_PROJECTILE, ctx.level);
+        glowOrb.setAttached(DOME, new DomeData(bubbleRadius, 0xb5fcff, Spell.LEVITATION, ctx.level.getGameTime(), searchDuration, 0.1f, 0.1f));
+
+        SpellScheduler.start(ctx, searchDuration, 1, c ->{},
+                c->{
+                    glowOrb.discard();
+                    LivingEntity target = hit.get();
+                    if (target == null || !target.isAlive()) return;
+                    c.age = 0;
+
+                    LevitationGroup group = new LevitationGroup(c, target, bubbleRadius, holdDuration);
+                    AtomicBoolean locked = new AtomicBoolean(false);
+                    AtomicReference<Vec3> bubblePos = new AtomicReference<>();
+
+                    SpellScheduler.start(c, holdDuration, 1,
+                    c2 -> {
+                        Vec3 to = c2.caster.getEyePosition().add(c2.caster.getHeadLookAngle().scale(3));
+                        Vec3 targetPos = target.getBoundingBox().getCenter();
+
+                        bubblePos.set(targetPos);
+                        if (!group.ensureMainTarget(bubblePos.get(), c.ticksLeft())) {endCast(c); return;}
+
+                        if (c2.isSplash && !locked.get()){
+                            Vec3 bp = bubblePos.get();
+                            if (bp.distanceTo(to) < 1) {
+                                locked.set(true);
+                            }
+                            group.grab(bp, searchRadius);
+                            group.pullAll(to, 1);
+                            if (ctx.age % 4 == 0) ctx.level.playSound(null, bp.x, bp.y, bp.z, SoundEvents.BEACON_POWER_SELECT, SoundSource.PLAYERS, 1, (1 - ctx.progress()) * 0.8f + 0.8f);
+                        } else {
+                            group.pullAll(to, 5);
+                        }
+                        Vec3 pos = ctx.caster.position();
+                        ctx.level.playSound(null, pos.x, pos.y, pos.z, SoundEvents.BEACON_POWER_SELECT, SoundSource.PLAYERS, 1, (1 - ctx.progress()) * 0.8f + 0.8f);
+                        sendParticleRay(ctx.level, targetPos, ctx.caster.getBoundingBox().getCenter(), 0.3f, 2, ParticleTypes.ELECTRIC_SPARK);
+                    },
+                    c2 -> group.releaseAll());
+                });
+
+        glowOrb.init(ctx, Spell.LEVITATION, true,
+            orb -> {
+                if (!isPresent(ctx.caster, ctx.level)) {
+                    orb.discard();
+                    endCast(ctx);
+                    return;
+                }
+                Vec3 center = orb.getBoundingBox().getCenter();
+
+                Vec3 pos = ctx.caster.getBoundingBox().getCenter();
+                if (ctx.age % 4 == 0) {
+                    ctx.level.playSound(null, orb.getX(), orb.getY(), orb.getZ(), SoundEvents.BEACON_POWER_SELECT, SoundSource.PLAYERS, 1, ctx.progress() * 0.8f + 0.8f);
+                    ctx.level.playSound(null, pos.x, pos.y, pos.z, SoundEvents.BEACON_POWER_SELECT, SoundSource.PLAYERS, 1, ctx.progress() * 0.8f + 0.8f);
+                }
+                sendParticleRay(ctx.level, center, pos, 0.5f, 2, ParticleTypes.ELECTRIC_SPARK);
+
+                LivingEntity entity = getNearestEntity(ctx.level, ctx.caster, center, bubbleRadius);
+                if (entity != null && entity.getAttached(DOME) == null) {
+                    hit.set(entity);
+                    endCast(ctx);
+                    orb.discard();
+                }
+            },
+            (hitResult, orb) -> {
+                endCast(ctx);
+        });
+        Vec3 dir = ctx.caster.getHeadLookAngle();
+        glowOrb.setPos(ctx.caster.getBoundingBox().getCenter().add(dir));
+        glowOrb.shoot(dir.x, dir.y, dir.z, 2, 0);
+        ctx.level.addFreshEntity(glowOrb);
         return true;
     }
     private static boolean self(CastContext ctx){

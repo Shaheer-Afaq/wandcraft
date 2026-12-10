@@ -16,10 +16,10 @@ import java.util.function.BiConsumer;
 import java.util.function.Consumer;
 
 public class SpellProjectileEntity extends ThrowableItemProjectile {
-
-    private Spell spell = Spell.NONE;
-    private CastContext ctx;
-    private float gravity = 0f;
+//
+//    private Spell spell = Spell.NONE;
+//    private CastContext ctx;
+//    private float gravity = 0f;
     private BiConsumer<HitResult, SpellProjectileEntity> onImpact;
     private Consumer<SpellProjectileEntity> onTick;
 
@@ -32,13 +32,14 @@ public class SpellProjectileEntity extends ThrowableItemProjectile {
         return Items.SNOWBALL;
     }
 
-    public void init(CastContext ctx, Spell spell, float gravity, BiConsumer<HitResult, SpellProjectileEntity> onHit, Consumer<SpellProjectileEntity> onTick) {
-        this.ctx = ctx;
-        this.spell = spell;
-        this.gravity = gravity;
+    public void init(CastContext ctx, Spell spell, boolean noGravity, Consumer<SpellProjectileEntity> onTick, BiConsumer<HitResult, SpellProjectileEntity> onHit) {
+//        this.ctx = ctx;
+//        this.spell = spell;
+//        this.gravity = gravity;
         this.onImpact = onHit;
         this.onTick = onTick;
         setOwner(ctx.caster);
+        if (noGravity) setNoGravity(true);
 
         ItemStack stack = new ItemStack(Items.SNOWBALL);
         stack.set(DataComponents.ITEM_MODEL, Wandcraft.id(spell.getSerializedName() + "_projectile"));

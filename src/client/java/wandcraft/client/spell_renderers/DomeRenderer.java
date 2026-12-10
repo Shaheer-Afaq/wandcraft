@@ -19,6 +19,8 @@ import net.minecraft.client.renderer.StagedVertexBuffer;
 import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.util.ARGB;
 import net.minecraft.util.Mth;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.phys.Vec3;
 import org.joml.Matrix4f;
 import org.joml.Vector3f;
@@ -26,6 +28,7 @@ import org.joml.Vector4f;
 import wandcraft.Wandcraft;
 import wandcraft.casting.data.DomeData;
 import wandcraft.mod_registerers.ModAttachments;
+import wandcraft.spells.Spell;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -44,7 +47,6 @@ public class DomeRenderer implements ClientModInitializer {
             .withLocation(Wandcraft.id("pipeline/dome"))
             .build()
     );
-    private DomeState domeState;
 
     private static final Vector4f COLOR_MODULATOR = new Vector4f(1f, 1f, 1f, 1f);
     private static final Vector3f MODEL_OFFSET = new Vector3f();
@@ -74,30 +76,32 @@ public class DomeRenderer implements ClientModInitializer {
         float partialTick = mc.getDeltaTracker().getGameTimeDeltaPartialTick(false);
 
         List<DomeState> list = new ArrayList<>();
-        for (AbstractClientPlayer player : mc.level.players()){
-            DomeData data = player.getAttached(ModAttachments.DOME);
+        for (Entity entity : mc.level.entitiesForRendering()){
+
+            DomeData data = entity.getAttached(ModAttachments.DOME);
             if (data == null) continue;
 
             float age = mc.level.getGameTime() + partialTick - data.startTick();
             float p = age / data.duration();
 
             float alpha;
-            if (p < 0.1) alpha = Mth.map(p, 0, 0.1f, 0, 1);
-            else if (p < 0.95) alpha = 1;
-            else alpha = Mth.map(p, 0.95f, 1, 1, 0);
+            if (p < data.fadeIn()) alpha = Mth.map(p, 0, 0.1f, 0, 1);
+            else if (p < (1-data.fadeOut())) alpha = 1;
+            else alpha = Mth.map(p, (1-data.fadeOut()), 1, 1, 0);
 
             int color = ARGB.color(alpha, data.color());
 
-            float radius = data.radius() * (1 + age * 0.025f);
+            float radius = data.radius();
+            if (data.spell() == Spell.FIRE) radius = data.radius() * (1 + age * 0.025f);
 
-            Vec3 pos = player.getPosition(partialTick);
-            list.add(new DomeState(pos.x, pos.y + player.getBbHeight() / 2, pos.z, radius, color, mc.level.getGameTime() + partialTick));
+            Vec3 pos = entity.getInterpolatedBoundingBox(partialTick).getCenter();
+            list.add(new DomeState(pos.x, pos.y, pos.z, radius, color, mc.level.getGameTime() + partialTick));
         }
         domes = list;
     }
 
     private void prepare(LevelTerrainRenderContext context) {
-        if (domes.isEmpty()) {this.draw = null;}
+        if (domes.isEmpty()) {this.draw = null; return;}
 
         VertexFormat formatBinding = DOME_PIPELINE.getVertexFormatBinding(0);
         assert formatBinding != null;
@@ -137,8 +141,8 @@ public class DomeRenderer implements ClientModInitializer {
         float y = (float) (sin(lat) * dome.radius() + dome.y());
         float z = (float) (cos(lat) * sin(lon) * dome.radius() + dome.z());
 
-        float brightness = 0.8f + 0.2f * (float) sin(lon * 3 + lat * 2 + t * 0.5);
-        float alpha = 0.3f + 0.3f * (float) sin(lon * 5 + lat * 6 + t * 0.7 + 2);
+        float brightness = 0.8f + 0.2f * (float) sin(lon * 5 - lat * 6 + t * 0.5);
+        float alpha = 0.3f + 0.3f * (float) sin(lon * 5 + lat * 6 + t * 0.5);
 
         int color = ARGB.multiplyAlpha(ARGB.setBrightness(dome.color(), brightness), alpha);
 

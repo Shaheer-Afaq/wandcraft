@@ -30,4 +30,6 @@ public class CastContext {
     public float progress(){
         return totalTicks == 0? 1f: Math.min(1f, (float) age /totalTicks);
     }
+
+    public int ticksLeft(){return totalTicks - age;}
 }

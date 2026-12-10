@@ -2,6 +2,8 @@ package wandcraft.casting;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleOptions;
+import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.core.particles.SimpleParticleType;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundSource;
@@ -123,5 +125,20 @@ public class CastUtils {
             }
         }
         return nearest;
+    }
+
+    public static void sendParticleRay(ServerLevel level, Vec3 from, Vec3 to, float spacing, int count, ParticleOptions particle){
+        Vec3 ray = to.subtract(from);
+        int points = (int) (ray.length() / spacing);
+
+        for (int i = 2; i <= points; i++) {
+            Vec3 pos = from.add(ray.normalize().scale(spacing).scale(i));
+            level.sendParticles(particle, true, false, pos.x, pos.y, pos.z, count, 0.1, 0.1, 0.1, 0);
+        }
+
+    }
+
+    public static boolean isPresent(LivingEntity entity, Level level){
+        return !entity.isDeadOrDying() && entity.level() == level;
     }
 }

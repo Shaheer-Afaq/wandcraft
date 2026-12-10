@@ -6,6 +6,7 @@ import net.minecraft.client.color.block.BlockTintSource;
 import net.minecraft.client.renderer.block.BlockAndTintGetter;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderers;
 import net.minecraft.client.renderer.entity.EntityRenderers;
+import net.minecraft.client.renderer.entity.NoopRenderer;
 import net.minecraft.client.renderer.entity.ThrownItemRenderer;
 import net.minecraft.core.BlockPos;
 import net.minecraft.util.ARGB;
@@ -40,5 +41,6 @@ public class WandcraftClient implements ClientModInitializer {
 		BlockEntityRenderers.register(ModBlockEntities.SPELL_POT_ENTITY, SpellPotRenderer::new);
 
 		EntityRenderers.register(ModEntities.SPELL_PROJECTILE, context -> new ThrownItemRenderer<>(context, 2, true));
+		EntityRenderers.register(ModEntities.INVISIBLE_PROJECTILE, NoopRenderer::new);
 	}
 }

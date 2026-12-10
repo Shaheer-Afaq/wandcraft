@@ -21,7 +21,6 @@ public enum Spell implements StringRepresentable {
 
     public static final Codec<Spell> CODEC = StringRepresentable.fromEnum(Spell::values);
 
-
     public String getKey() {
         return "hud.wandcraft.spell." + name;
     }
