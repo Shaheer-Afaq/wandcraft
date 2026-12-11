@@ -12,6 +12,7 @@ import java.util.*;
 
 import static wandcraft.casting.CastUtils.forEachEntityInRadius;
 import static wandcraft.casting.CastUtils.isPresent;
+import static wandcraft.casting.spells.LevitationSpells.levitate;
 import static wandcraft.mod_registerers.ModAttachments.DOME;
 
 public class LevitationGroup {
@@ -69,17 +70,6 @@ public class LevitationGroup {
         for (LivingEntity e: targets) levitate(e, center, maxSpeed);
     }
 
-    private static void levitate(LivingEntity target, Vec3 to, float maxSpeed){
-        Vec3 pull = to.subtract(target.getBoundingBox().getCenter());
-        if (pull.length() > maxSpeed) pull = pull.normalize().scale(maxSpeed);
-        target.setDeltaMovement(pull);
-
-        if (target instanceof ServerPlayer player) player.connection.send(new ClientboundSetEntityMotionPacket(player));
-        target.resetFallDistance();
-        target.setNoGravity(true);
-    }
-
-
     public void releaseStuck(Vec3 to, float pullRadius, int releaseAfter) {
         targets.removeIf(e->{
             if (e.position().distanceTo(to) > pullRadius) {
@@ -97,7 +87,7 @@ public class LevitationGroup {
 
     public void releaseAll(){
         target.setAttached(DOME, null);
-        target.setNoGravity(false);
+//        target.setNoGravity(false);
         for (LivingEntity e: targets) e.setNoGravity(false);
         targets.clear();
         Vec3 pos = target.position();

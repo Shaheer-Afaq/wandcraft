@@ -34,7 +34,8 @@ public class ModAttachments {
 
     public static final AttachmentType<DomeData> DOME = AttachmentRegistry.create(
             Wandcraft.id("dome"),
-            b -> b.syncWith(DomeData.STREAM_CODEC, AttachmentSyncPredicate.all())
+            builder -> builder
+                    .syncWith(DomeData.STREAM_CODEC, AttachmentSyncPredicate.all())
     );
 
     public static void spendEnergy(Player player, float cost){

@@ -9,6 +9,8 @@ import java.util.List;
 import java.util.function.BiConsumer;
 import java.util.function.Consumer;
 
+import static wandcraft.casting.CastUtils.isPresent;
+
 public class SpellScheduler {
     private static final List<ActiveCast> ACTIVE_CASTS = new ArrayList<>();
 
@@ -27,6 +29,13 @@ public class SpellScheduler {
     public static void tick(){
         for (ActiveCast activeCast : List.copyOf(ACTIVE_CASTS)){
             CastContext ctx = activeCast.ctx;
+
+            if (!isPresent(ctx.caster, ctx.level)) {
+                ACTIVE_CASTS.remove(activeCast);
+                activeCast.onEnd.accept(ctx);
+                continue;
+            }
+
             if (ctx.age% activeCast.interval()==0) activeCast.onTick.accept(ctx);
             ctx.age++;
 

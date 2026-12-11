@@ -1,6 +1,7 @@
 package wandcraft.mod_registerers;
 
 import net.fabricmc.fabric.api.entity.event.v1.ServerPlayerEvents;
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.fabricmc.fabric.api.event.player.ItemEvents;
 import net.fabricmc.fabric.api.event.player.UseEntityCallback;
@@ -31,5 +32,6 @@ public class ModEvents {
             if (result == InteractionResult.TRY_WITH_EMPTY_HAND) return InteractionResult.FAIL;
             return result;
         });
+
     }
 }

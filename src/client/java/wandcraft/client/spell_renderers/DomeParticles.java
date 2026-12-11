@@ -9,6 +9,7 @@ import net.minecraft.util.RandomSource;
 import net.minecraft.world.phys.Vec3;
 import wandcraft.casting.data.DomeData;
 import wandcraft.mod_registerers.ModAttachments;
+import wandcraft.spells.Spell;
 
 import java.util.List;
 
@@ -20,10 +21,9 @@ public class DomeParticles {
             ClientLevel level = mc.level;
             if (level == null || mc.isPaused()) return;
 
-            RandomSource random = level.getRandom();
             for (AbstractClientPlayer player: level.players()){
                 DomeData data = player.getAttached(ModAttachments.DOME);
-                if (data == null) continue;
+                if (data == null || data.spell() != Spell.FIRE) continue;
 
                 float age = level.getGameTime() - data.startTick();
                 float radius = data.radius() * (1 + age * 0.025f);

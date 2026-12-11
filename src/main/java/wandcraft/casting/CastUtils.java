@@ -135,10 +135,9 @@ public class CastUtils {
             Vec3 pos = from.add(ray.normalize().scale(spacing).scale(i));
             level.sendParticles(particle, true, false, pos.x, pos.y, pos.z, count, 0.1, 0.1, 0.1, 0);
         }
-
     }
 
     public static boolean isPresent(LivingEntity entity, Level level){
-        return !entity.isDeadOrDying() && entity.level() == level;
+        return entity.isAlive() && entity.level() == level;
     }
 }
