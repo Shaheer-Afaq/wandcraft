@@ -13,7 +13,6 @@ import net.minecraft.world.item.component.CustomModelData;
 import net.minecraft.world.level.Level;
 import org.jspecify.annotations.NonNull;
 import wandcraft.casting.CastContext;
-import wandcraft.casting.SpellHandler;
 import wandcraft.casting.SpellRegistry;
 import wandcraft.mod_registerers.ModAttachments;
 import wandcraft.mod_registerers.ModComponents;
@@ -58,7 +57,7 @@ public class Wand extends Item {
 
     }
     public static boolean castSpell(ServerPlayer player, StoredSpell spell) {
-        SpellHandler handler = SpellRegistry.get(spell.spell(), spell.type());
+        SpellRegistry.SpellHandler handler = SpellRegistry.get(spell.spell(), spell.type());
         if (handler == null) return false;
         if (!handler.cast(new CastContext(player, spell.spell(), spell.type(), spell.mod()))) return false;
 

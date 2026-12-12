@@ -15,7 +15,6 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.phys.EntityHitResult;
 import net.minecraft.world.phys.Vec3;
 import wandcraft.casting.CastContext;
 import wandcraft.casting.SpellRegistry;
@@ -33,12 +32,12 @@ import java.util.function.Consumer;
 
 import static wandcraft.casting.CastUtils.*;
 
-public class FireSpells {
+public class EmberSpells {
 
     public static void register(){
-        SpellRegistry.register(Spell.FIRE, SpellType.MELEE, FireSpells::melee);
-        SpellRegistry.register(Spell.FIRE, SpellType.RANGE, FireSpells::range);
-        SpellRegistry.register(Spell.FIRE, SpellType.SELF, FireSpells::self);
+        SpellRegistry.register(Spell.EMBER, SpellType.MELEE, EmberSpells::melee);
+        SpellRegistry.register(Spell.EMBER, SpellType.RANGE, EmberSpells::range);
+        SpellRegistry.register(Spell.EMBER, SpellType.SELF, EmberSpells::self);
     }
 
     private static boolean melee(CastContext ctx){
@@ -125,7 +124,7 @@ public class FireSpells {
 
     public static void spawnFireBall(CastContext ctx, Vec3 pos, Vec3 dir, float speed){
         SpellProjectileEntity fireball = new SpellProjectileEntity(ModEntities.SPELL_PROJECTILE, ctx.level);
-        fireball.init(ctx, Spell.FIRE, false, projectile -> //onTick
+        fireball.init(ctx, Spell.EMBER, false, projectile -> //onTick
             {
                 sendRandomParticle(ctx.level, projectile.position(), 0.3, 1, 0.3, 20,
                         List.of(

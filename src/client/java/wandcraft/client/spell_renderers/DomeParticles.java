@@ -23,7 +23,7 @@ public class DomeParticles {
 
             for (AbstractClientPlayer player: level.players()){
                 DomeData data = player.getAttached(ModAttachments.DOME);
-                if (data == null || data.spell() != Spell.FIRE) continue;
+                if (data == null || data.spell() != Spell.EMBER) continue;
 
                 float age = level.getGameTime() - data.startTick();
                 float radius = data.radius() * (1 + age * 0.025f);

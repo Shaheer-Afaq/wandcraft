@@ -14,6 +14,7 @@ import static wandcraft.casting.CastUtils.isPresent;
 public class SpellScheduler {
     private static final List<ActiveCast> ACTIVE_CASTS = new ArrayList<>();
 
+
     record ActiveCast(CastContext ctx, int ticks, int interval, Consumer<CastContext> onTick, Consumer<CastContext> onEnd) {}
 
     public static void start(CastContext ctx, int ticks, int interval, Consumer<CastContext> onTick, Consumer<CastContext> onEnd){

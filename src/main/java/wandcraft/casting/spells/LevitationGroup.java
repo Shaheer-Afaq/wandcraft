@@ -87,7 +87,6 @@ public class LevitationGroup {
 
     public void releaseAll(){
         target.setAttached(DOME, null);
-//        target.setNoGravity(false);
         for (LivingEntity e: targets) e.setNoGravity(false);
         targets.clear();
         Vec3 pos = target.position();

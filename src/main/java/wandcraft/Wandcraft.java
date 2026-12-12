@@ -14,6 +14,7 @@ import org.slf4j.LoggerFactory;
 import wandcraft.casting.SpellEvents;
 import wandcraft.casting.SpellRegistry;
 import wandcraft.casting.SpellScheduler;
+import wandcraft.casting.spells.RewindTracker;
 import wandcraft.mod_registerers.*;
 import wandcraft.utils.TaskScheduler;
 
@@ -36,6 +37,7 @@ public class Wandcraft implements ModInitializer {
 		SpellRegistry.initialize();
 		SpellEvents.initialize();
 		TaskScheduler.initialize();
+		RewindTracker.initialize();
 
 		BiomeModifications.addFeature(
 				BiomeSelectors.foundInOverworld(),

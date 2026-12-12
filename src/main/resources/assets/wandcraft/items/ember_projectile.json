@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "wandcraft:item/fire_part"
+    "model": "wandcraft:item/ember_projectile"
   }
 }

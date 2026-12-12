@@ -74,6 +74,16 @@ public class CastUtils {
         }
     }
 
+    public static void sendParticleRing(ServerLevel level, Vec3 center, float radius, int count, double speed, ParticleOptions particle) {
+        for (double  i = 0; i < 2 * Math.PI; i += 2 * Math.PI / count) {
+            double dx = Math.sin(i);
+            double dz = Math.cos(i);
+            double x = center.x + dx * radius;
+            double z = center.z + dz * radius;
+            level.sendParticles(particle, true, false, x, center.y, z, 0, dx, 0, dz, speed);
+        }
+    }
+
     public static void sendRandomParticle(ServerLevel level, Vec3 pos, double xd, double yd, double zd, int count, List<ParticleOptions> particles){
         ParticleOptions particle = particles.get(level.getRandom().nextInt(particles.size()));
         level.sendParticles(particle, pos.x, pos.y, pos.z, count, xd, yd, zd, 0);

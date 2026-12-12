@@ -92,7 +92,7 @@ public class DomeRenderer implements ClientModInitializer {
             int color = ARGB.color(alpha, data.color());
 
             float radius = data.radius();
-            if (data.spell() == Spell.FIRE) radius = data.radius() * (1 + age * 0.025f);
+            if (data.spell() == Spell.EMBER) radius = data.radius() * (1 + age * 0.025f);
 
             Vec3 pos = entity.getInterpolatedBoundingBox(partialTick).getCenter();
             list.add(new DomeState(pos.x, pos.y, pos.z, radius, color, mc.level.getGameTime() + partialTick));

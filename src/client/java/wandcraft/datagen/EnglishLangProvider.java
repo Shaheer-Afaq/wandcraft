@@ -18,9 +18,9 @@ public class EnglishLangProvider extends FabricLanguageProvider {
         translationBuilder.add("item.wandcraft.crystal", "Crystal");
         translationBuilder.add("item.wandcraft.crystal_apple", "Crystal Apple");
 
-        translationBuilder.add("item.wandcraft.fire_part", "Fire Part");
+        translationBuilder.add("item.wandcraft.ember_part", "Ember Part");
         translationBuilder.add("item.wandcraft.levitation_part", "Levitation Part");
-        translationBuilder.add("item.wandcraft.electro_part", "Electro Part");
+        translationBuilder.add("item.wandcraft.rewind_part", "Rewind Part");
 
         translationBuilder.add("item.wandcraft.melee_part", "Melee Part");
         translationBuilder.add("item.wandcraft.range_part", "Range Part");
@@ -34,10 +34,9 @@ public class EnglishLangProvider extends FabricLanguageProvider {
         translationBuilder.add("block.wandcraft.crystal_ore", "Crystal Ore");
 
         translationBuilder.add("hud.wandcraft.spell.none", "None ❌");
-        translationBuilder.add("hud.wandcraft.spell.fire", "Fire 🔥");
+        translationBuilder.add("hud.wandcraft.spell.ember", "Ember 🔥");
         translationBuilder.add("hud.wandcraft.spell.levitation", "Levitation 🪶");
-        translationBuilder.add("hud.wandcraft.spell.water", "Water 💧");
-        translationBuilder.add("hud.wandcraft.spell.electro", "Electro ⚡⚡");
+        translationBuilder.add("hud.wandcraft.spell.rewind", "Rewind ⏪");
 
         translationBuilder.add("hud.wandcraft.type.none", "None ❌");
         translationBuilder.add("hud.wandcraft.type.melee", "Melee 👊");

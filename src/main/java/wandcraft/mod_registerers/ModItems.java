@@ -23,9 +23,9 @@ public class ModItems {
     public static final Item CRYSTAL = register("crystal", Crystal::new, new Item.Properties());
     public static final Item CRYSTAL_APPLE = register("crystal_apple", CrystalApple::new, new Item.Properties());
 
-    public static final Item FIRE_PART = register("fire_part", props -> new SpellPart(props, Spell.FIRE), new Item.Properties());
+    public static final Item EMBER_PART = register("ember_part", props -> new SpellPart(props, Spell.EMBER), new Item.Properties());
     public static final Item LEVITATION_PART = register("levitation_part", props -> new SpellPart(props, Spell.LEVITATION), new Item.Properties());
-    public static final Item ELECTRO_PART = register("electro_part", props -> new SpellPart(props, Spell.ELECTRO), new Item.Properties());
+    public static final Item REWIND_PART = register("rewind_part", props -> new SpellPart(props, Spell.REWIND), new Item.Properties());
 
     public static final Item MELEE_PART = register("melee_part", props -> new SpellTypePart(props, SpellType.MELEE), new Item.Properties());
     public static final Item RANGE_PART = register("range_part", props -> new SpellTypePart(props, SpellType.RANGE), new Item.Properties());
@@ -38,9 +38,9 @@ public class ModItems {
     public static Item spellPartFor(Spell spell){
         return switch (spell){
             case NONE -> Items.AIR;
-            case FIRE -> FIRE_PART;
+            case EMBER -> EMBER_PART;
             case LEVITATION -> LEVITATION_PART;
-            case ELECTRO -> ELECTRO_PART;
+            case REWIND -> REWIND_PART;
         };
     }
     public static Item spellTypePartFor(SpellType type){
@@ -74,9 +74,9 @@ public class ModItems {
             creativeTab.accept(CRYSTAL);
             creativeTab.accept(CRYSTAL_APPLE);
 
-            creativeTab.accept(FIRE_PART);
+            creativeTab.accept(EMBER_PART);
             creativeTab.accept(LEVITATION_PART);
-            creativeTab.accept(ELECTRO_PART);
+            creativeTab.accept(REWIND_PART);
 
             creativeTab.accept(MELEE_PART);
             creativeTab.accept(RANGE_PART);
