@@ -8,13 +8,15 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
+import wandcraft.casting.CastContext;
+import wandcraft.casting.SpellScheduler;
 
 import java.util.*;
 
 public class RewindTracker {
-    private static final int interval = 3;
-    private static final int capacity = 8 * 20 / interval;
-    private static final int range = 128;
+    public static final int interval = 1;
+    private static final int capacity = 140 / interval;
+    private static final int range = 70;
 
     public record Snapshot(ResourceKey<Level> dimension, Vec3 pos, float yRot, float xRot, float health, int fireTicks){}
     private static final Map<UUID, History> histories = new HashMap<>();
@@ -35,6 +37,12 @@ public class RewindTracker {
             if (count == 0) return null;
             steps = Math.min(steps, count - 1);
             return history[Math.floorMod(index - steps - 1, capacity)];
+        }
+
+        List<Snapshot> getHistory(int steps){
+            List<Snapshot> history = new ArrayList<>();
+            for (int i = 0; i <= Math.min(steps, count - 1); i++) history.add(get(i));
+            return history;
         }
     }
 
@@ -63,13 +71,19 @@ public class RewindTracker {
         return new Snapshot(e.level().dimension(), e.position(),  e.getYRot(), e.getXRot(), e.getHealth(), e.getRemainingFireTicks());
     }
 
-    public static Snapshot getSnapshot(LivingEntity e, int ticksAgo){
-        History h = histories.get(e.getUUID());
-        return h == null? null:  h.get(ticksAgo/interval);
+    public static List<Snapshot> getHistory(LivingEntity e, int ticksAgo){
+        History h =  histories.get(e.getUUID());
+        if (h == null) return List.of();
+        List<Snapshot> history = new ArrayList<>();
+
+        for (Snapshot s: h.getHistory(ticksAgo/interval)){
+            if (s.dimension() != e.level().dimension()) break;
+            history.add(s);
+        }
+        return history;
     }
 
-    public static boolean rewind(LivingEntity e, int ticksAgo){
-        Snapshot s = getSnapshot(e, ticksAgo);
+    public static boolean rewind(LivingEntity e, Snapshot s){
         if (s == null || s.dimension != e.level().dimension()) return false;
         if (e instanceof ServerPlayer player) player.connection.teleport(s.pos.x, s.pos.y, s.pos.z, s.yRot, s.xRot);
         else e.teleportTo(s.pos.x, s.pos.y, s.pos.z);

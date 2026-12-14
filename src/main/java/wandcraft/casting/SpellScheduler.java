@@ -19,6 +19,7 @@ public class SpellScheduler {
 
     public static void start(CastContext ctx, int ticks, int interval, Consumer<CastContext> onTick, Consumer<CastContext> onEnd){
         ctx.totalTicks = ticks;
+        ctx.age = 0;
         ACTIVE_CASTS.add(new ActiveCast(ctx, ticks, interval, onTick, onEnd));
     }
 

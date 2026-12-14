@@ -88,8 +88,6 @@ public class EmberSpells {
                         c.level.sendParticles(ParticleTypes.LAVA, pos.x, pos.y, pos.z, 5, 0.5, 0.5, 0.5, 0.05);
                     };
 
-//                    System.out.println(damage);
-
                     if (c.isSplash) {
                         forEachEntityInRadius(c.level, c.caster, center, radius, hit);
                     } else {
@@ -100,7 +98,6 @@ public class EmberSpells {
                     if (c.age % 3 == 0) c.level.playSound(null, center.x, center.y, center.z, SoundEvents.FIRECHARGE_USE, SoundSource.PLAYERS, 0.4f, c.progress() * 0.5f + 0.5f);
                     if (c.age % 5 == 0) c.level.playSound(null, center.x, center.y, center.z, SoundEvents.FIRE_EXTINGUISH, SoundSource.PLAYERS, 0.3f, c.progress() * 0.5f + 0.5f);
                     if (c.age % 4 == 0) c.level.playSound(null, center.x, center.y, center.z, SoundEvents.FIRE_AMBIENT, SoundSource.PLAYERS, 1f, c.progress() * 0.5f + 0.5f);
-//
 
                 }, c->{
                     Vec3 center = c.caster.getBoundingBox().getCenter();

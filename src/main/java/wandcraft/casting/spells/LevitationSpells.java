@@ -77,7 +77,6 @@ public class LevitationSpells {
                     glowOrb.discard();
                     LivingEntity target = hit.get();
                     if (target == null || !isPresent(target, c.level)) return;
-                    c.age = 0;
 
                     LevitationGroup group = new LevitationGroup(c, target, bubbleRadius, holdDuration);
                     AtomicBoolean locked = new AtomicBoolean(false);

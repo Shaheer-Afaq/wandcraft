@@ -150,4 +150,15 @@ public class CastUtils {
     public static boolean isPresent(LivingEntity entity, Level level){
         return entity.isAlive() && entity.level() == level;
     }
+
+    public static Vec3 directionAroundPerpendicular(Vec3 perpDir, double angleRadians) {
+        Vec3 k = perpDir.normalize();
+        Vec3 helper = Math.abs(k.x) < 0.9 ? new Vec3(1.0, 0.0, 0.0) : new Vec3(0.0, 1.0, 0.0);
+        Vec3 v0 = k.cross(helper).normalize();
+
+        double cos = Math.cos(angleRadians);
+        double sin = Math.sin(angleRadians);
+
+        return v0.scale(cos).add(k.cross(v0).scale(sin)).normalize();
+    }
 }
