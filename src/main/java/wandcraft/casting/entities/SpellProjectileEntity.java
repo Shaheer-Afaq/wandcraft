@@ -16,10 +16,6 @@ import java.util.function.BiConsumer;
 import java.util.function.Consumer;
 
 public class SpellProjectileEntity extends ThrowableItemProjectile {
-//
-//    private Spell spell = Spell.NONE;
-//    private CastContext ctx;
-//    private float gravity = 0f;
     private BiConsumer<HitResult, SpellProjectileEntity> onImpact;
     private Consumer<SpellProjectileEntity> onTick;
 
@@ -33,9 +29,6 @@ public class SpellProjectileEntity extends ThrowableItemProjectile {
     }
 
     public void init(CastContext ctx, Spell spell, boolean noGravity, Consumer<SpellProjectileEntity> onTick, BiConsumer<HitResult, SpellProjectileEntity> onHit) {
-//        this.ctx = ctx;
-//        this.spell = spell;
-//        this.gravity = gravity;
         this.onImpact = onHit;
         this.onTick = onTick;
         setOwner(ctx.caster);

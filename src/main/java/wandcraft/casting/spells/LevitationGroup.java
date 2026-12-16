@@ -1,8 +1,6 @@
 package wandcraft.casting.spells;
 
 import net.minecraft.core.particles.ParticleTypes;
-import net.minecraft.network.protocol.game.ClientboundSetEntityMotionPacket;
-import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.phys.Vec3;
 import wandcraft.casting.CastContext;
@@ -12,7 +10,7 @@ import java.util.*;
 
 import static wandcraft.casting.CastUtils.forEachEntityInRadius;
 import static wandcraft.casting.CastUtils.isPresent;
-import static wandcraft.casting.spells.LevitationSpells.levitate;
+import static wandcraft.casting.spells.AerialsSpells.levitate;
 import static wandcraft.mod_registerers.ModAttachments.DOME;
 
 public class LevitationGroup {

@@ -3,7 +3,7 @@ package wandcraft.datagen;
 import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricLanguageProvider;
 import net.minecraft.core.HolderLookup;
-import net.minecraft.world.waypoints.WaypointStyleAsset;
+import org.jspecify.annotations.NonNull;
 
 import java.util.concurrent.CompletableFuture;
 
@@ -13,13 +13,13 @@ public class EnglishLangProvider extends FabricLanguageProvider {
     }
 
     @Override
-    public void generateTranslations(HolderLookup.Provider holderLookup, TranslationBuilder translationBuilder) {
+    public void generateTranslations(HolderLookup.@NonNull Provider holderLookup, TranslationBuilder translationBuilder) {
         translationBuilder.add("item.wandcraft.wand", "Wand");
         translationBuilder.add("item.wandcraft.crystal", "Crystal");
         translationBuilder.add("item.wandcraft.crystal_apple", "Crystal Apple");
 
         translationBuilder.add("item.wandcraft.ember_part", "Ember Part");
-        translationBuilder.add("item.wandcraft.levitation_part", "Levitation Part");
+        translationBuilder.add("item.wandcraft.aerial_part", "Aerial Part");
         translationBuilder.add("item.wandcraft.rewind_part", "Rewind Part");
 
         translationBuilder.add("item.wandcraft.melee_part", "Melee Part");
@@ -35,7 +35,7 @@ public class EnglishLangProvider extends FabricLanguageProvider {
 
         translationBuilder.add("hud.wandcraft.spell.none", "None ❌");
         translationBuilder.add("hud.wandcraft.spell.ember", "Ember 🔥");
-        translationBuilder.add("hud.wandcraft.spell.levitation", "Levitation 🪶");
+        translationBuilder.add("hud.wandcraft.spell.aerial", "Aerial 🪶");
         translationBuilder.add("hud.wandcraft.spell.rewind", "Rewind ⏪");
 
         translationBuilder.add("hud.wandcraft.type.none", "None ❌");

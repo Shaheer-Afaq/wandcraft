@@ -1,7 +1,7 @@
 package wandcraft.casting;
 
 import wandcraft.casting.spells.EmberSpells;
-import wandcraft.casting.spells.LevitationSpells;
+import wandcraft.casting.spells.AerialsSpells;
 import wandcraft.casting.spells.RewindSpells;
 import wandcraft.spells.Spell;
 import wandcraft.spells.SpellType;
@@ -25,7 +25,7 @@ public class SpellRegistry {
 
     public static void initialize(){
         EmberSpells.register();
-        LevitationSpells.register();
+        AerialsSpells.register();
         RewindSpells.register();
     }
 

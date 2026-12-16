@@ -59,7 +59,7 @@ public class Wand extends Item {
         if (player instanceof ServerPlayer serverPlayer) {
             if (!castSpell(serverPlayer, spell)) return InteractionResult.FAIL;
             resetCooldown(serverPlayer);
-        };
+        }
         return InteractionResult.SUCCESS;
 
     }

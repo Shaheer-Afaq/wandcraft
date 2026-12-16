@@ -5,7 +5,6 @@ import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.player.AbstractClientPlayer;
 import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.core.particles.ParticleTypes;
-import net.minecraft.util.RandomSource;
 import net.minecraft.world.phys.Vec3;
 import wandcraft.casting.data.DomeData;
 import wandcraft.mod_registerers.ModAttachments;
@@ -32,11 +31,7 @@ public class DomeParticles {
 
                 int count = Math.max(2, (int) (radius * radius * radius * 0.2));
 
-                List<ParticleOptions> particles = List.of(
-//                        new DustParticleOptions(ARGB.opaque(data.color()), level.getRandom().nextFloat() * 0.4f + 1f),
-//                        ParticleTypes.FLAME
-                        ParticleTypes.DRIPPING_LAVA
-                        );
+                List<ParticleOptions> particles = List.of(ParticleTypes.DRIPPING_LAVA);
                 Vec3 speed = player.getDeltaMovement();
                 addParticleSphere(level, center, radius, count, speed, particles);
             }

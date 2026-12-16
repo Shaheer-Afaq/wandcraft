@@ -9,6 +9,7 @@ import net.minecraft.client.data.models.ItemModelGenerators;
 import net.minecraft.client.data.models.model.ItemModelUtils;
 import net.minecraft.client.data.models.model.ModelTemplates;
 import net.minecraft.client.data.models.model.TexturedModel;
+import org.jspecify.annotations.NonNull;
 import wandcraft.mod_registerers.ModBlocks;
 import wandcraft.mod_registerers.ModItems;
 import wandcraft.Wandcraft;
@@ -33,7 +34,7 @@ public class ModelProvider extends FabricModelProvider {
         itemModelGenerator.generateFlatItem(ModItems.CRYSTAL_APPLE, ModelTemplates.FLAT_ITEM);
 
         itemModelGenerator.generateFlatItem(ModItems.EMBER_PART, ModelTemplates.FLAT_ITEM);
-        itemModelGenerator.generateFlatItem(ModItems.LEVITATION_PART, ModelTemplates.FLAT_ITEM);
+        itemModelGenerator.generateFlatItem(ModItems.AERIAL_PART, ModelTemplates.FLAT_ITEM);
         itemModelGenerator.generateFlatItem(ModItems.REWIND_PART, ModelTemplates.FLAT_ITEM);
 
         itemModelGenerator.generateFlatItem(ModItems.MELEE_PART, ModelTemplates.FLAT_ITEM);
@@ -47,7 +48,7 @@ public class ModelProvider extends FabricModelProvider {
     }
 
     @Override
-    public String getName() {
+    public @NonNull String getName() {
         return "ExampleModModelProvider";
     }
 }

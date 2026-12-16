@@ -58,13 +58,13 @@ public class EmberSpells {
                     if (c.age % 15 == 0){
                         spawnFireBall(ctx, pos, new Vec3(0, -1, 0), 2);
                     }
-                }, c->{});
+                }, _ ->{});
 
         return true;
     }
     private static boolean range(CastContext ctx){
         SpellScheduler.start(ctx, ctx.isLong? 60: 30, 10,
-                c-> spawnFireBall(c, c.caster.getEyePosition(), ctx.caster.getHeadLookAngle(), c.isStrong? 1.6f: 1), c->{});
+                c-> spawnFireBall(c, c.caster.getEyePosition(), ctx.caster.getHeadLookAngle(), c.isStrong? 1.6f: 1), _ ->{});
 
         return true;
     }

@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "wandcraft:item/levitation_part"
+    "model": "wandcraft:item/aerial_part"
   }
 }

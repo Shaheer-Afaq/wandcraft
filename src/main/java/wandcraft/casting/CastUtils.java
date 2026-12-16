@@ -2,8 +2,6 @@ package wandcraft.casting;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleOptions;
-import net.minecraft.core.particles.ParticleTypes;
-import net.minecraft.core.particles.SimpleParticleType;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundSource;
@@ -74,22 +72,12 @@ public class CastUtils {
         }
     }
 
-    public static void sendParticleRing(ServerLevel level, Vec3 center, float radius, int count, double speed, ParticleOptions particle) {
-        for (double  i = 0; i < 2 * Math.PI; i += 2 * Math.PI / count) {
-            double dx = Math.sin(i);
-            double dz = Math.cos(i);
-            double x = center.x + dx * radius;
-            double z = center.z + dz * radius;
-            level.sendParticles(particle, true, false, x, center.y, z, 0, dx, 0, dz, speed);
-        }
-    }
-
     public static void sendRandomParticle(ServerLevel level, Vec3 pos, double xd, double yd, double zd, int count, List<ParticleOptions> particles){
         ParticleOptions particle = particles.get(level.getRandom().nextInt(particles.size()));
         level.sendParticles(particle, pos.x, pos.y, pos.z, count, xd, yd, zd, 0);
     }
 
-    public static void sendParticleBurst(ServerLevel level, Vec3 pos, int count, List<ParticleOptions> particles) {
+    public static void sendParticleBurst(ServerLevel level, Vec3 pos, int count, double speed, List<ParticleOptions> particles) {
         RandomSource random = level.getRandom();
 
         for (int i = 0; i < count; i++) {
@@ -100,7 +88,7 @@ public class CastUtils {
 
             ParticleOptions particle = particles.get(random.nextInt(particles.size()));
 
-            level.sendParticles(particle, true, false, pos.x, pos.y, pos.z, 0, dx, dy, dz, 0.1 + random.nextDouble() * 0.3);
+            level.sendParticles(particle, true, false, pos.x, pos.y, pos.z, 0, dx, dy, dz, speed);
         }
     }
 
@@ -137,8 +125,7 @@ public class CastUtils {
 
     public static LivingEntity getNearestEntity(ServerLevel level, LivingEntity except, Vec3 center, float radius){
         LivingEntity nearest = null;
-        double radiusSqr = radius * radius;
-        double nearestDistSqr = radiusSqr;
+        double nearestDistSqr = radius * radius;
 
         for (LivingEntity entity: level.getEntitiesOfClass(LivingEntity.class, getHitboxAround(center, radius))){
             if (entity == except || entity.isSpectator() || !entity.isAlive()) continue;

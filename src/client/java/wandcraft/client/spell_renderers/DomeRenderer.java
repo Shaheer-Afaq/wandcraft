@@ -13,14 +13,12 @@ import net.fabricmc.fabric.api.client.rendering.v1.level.LevelExtractionEvents;
 import net.fabricmc.fabric.api.client.rendering.v1.level.LevelRenderEvents;
 import net.fabricmc.fabric.api.client.rendering.v1.level.LevelTerrainRenderContext;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.player.AbstractClientPlayer;
 import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.client.renderer.StagedVertexBuffer;
 import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.util.ARGB;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.phys.Vec3;
 import org.joml.Matrix4f;
 import org.joml.Vector3f;
@@ -112,20 +110,20 @@ public class DomeRenderer implements ClientModInitializer {
         Matrix4f matrix = new Matrix4f().translate((float) -camera.x, (float) -camera.y, (float) -camera.z);
         final VertexConsumer builder = STAGED_BUFFER.getVertexBuilder(draw);
 
-        for (DomeState dome : domes) renderSphere(matrix, builder, dome, 24, 16);
+        for (DomeState dome : domes) renderSphere(matrix, builder, dome);
 
         STAGED_BUFFER.upload();
 
         this.draw = draw;
     }
 
-    private void renderSphere(Matrix4f matrix, VertexConsumer builder, DomeState dome, int segments, int rings) {
-        for (int i = 0; i < rings; i++) {
-            float lat0 = (float) Math.PI * (-0.5f + (float) i / rings);
-            float lat1 = (float) Math.PI * (-0.5f + (float) (i + 1) / rings);
-            for (int j = 0; j < segments; j++) {
-                float lon0 = (float) (2 * Math.PI * j / segments);
-                float lon1 = (float) (2 * Math.PI * (j + 1) / segments);
+    private void renderSphere(Matrix4f matrix, VertexConsumer builder, DomeState dome) {
+        for (int i = 0; i < 16; i++) {
+            float lat0 = (float) Math.PI * (-0.5f + (float) i / 16);
+            float lat1 = (float) Math.PI * (-0.5f + (float) (i + 1) / 16);
+            for (int j = 0; j < 24; j++) {
+                float lon0 = (float) (2 * Math.PI * j / 24);
+                float lon1 = (float) (2 * Math.PI * (j + 1) / 24);
                 addVertex(matrix, builder, dome, lat0, lon0);
                 addVertex(matrix, builder, dome, lat0, lon1);
                 addVertex(matrix, builder, dome, lat1, lon1);
@@ -168,10 +166,6 @@ public class DomeRenderer implements ClientModInitializer {
 
         RenderSystem.bindDefaultUniforms(renderPass);
         renderPass.setUniform("DynamicTransforms", dynamicTransforms);
-
-        // Bind texture if applicable:
-        // Sampler0 is used for texture inputs in vertices
-        // renderPass.setUniform("Sampler0", draw.textureSetup.texure0(), draw.textureSetup.sampler0());
 
         renderPass.setVertexBuffer(0, info.vertexBuffer().slice());
         renderPass.setIndexBuffer(info.indexBuffer(), info.indexType());

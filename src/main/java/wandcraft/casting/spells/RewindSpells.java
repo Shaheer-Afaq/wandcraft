@@ -3,8 +3,6 @@ package wandcraft.casting.spells;
 import net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.protocol.game.ClientboundSoundPacket;
-import net.minecraft.server.level.ServerLevel;
-import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.effect.MobEffectCategory;
@@ -36,11 +34,10 @@ public class RewindSpells {
         SpellRegistry.register(Spell.REWIND, SpellType.RANGE, RewindSpells::range);
         SpellRegistry.register(Spell.REWIND, SpellType.SELF, RewindSpells::self);
 
-        ServerLivingEntityEvents.ALLOW_DAMAGE.register((entity, source, amount)->{
+        ServerLivingEntityEvents.ALLOW_DAMAGE.register((entity, _, amount)->{
             DomeData data = entity.getAttached(DOME);
             if (data == null) return true;
-            if (data.spell() == Spell.REWIND) return false;
-            return true;
+            return data.spell() != Spell.REWIND;
         });
     }
 
@@ -152,13 +149,13 @@ public class RewindSpells {
                 Vec3 c = ctx.caster.getBoundingBox().getCenter();
                 forEachEntityInRadius(ctx.level, ctx.caster, c, 3, e-> e.push(e.getBoundingBox().getCenter().subtract(c).normalize().scale(2)));
                 ctx.level.playSound(null, c.x, c.y, c.z, SoundEvents.GHAST_SHOOT, SoundSource.PLAYERS, 1, 2);
-                sendParticleBurst(ctx.level, c, 50, List.of(ParticleTypes.WHITE_SMOKE));
+                sendParticleBurst(ctx.level, c, 100, 0.3, List.of(ParticleTypes.WHITE_SMOKE, ParticleTypes.CLOUD));
             }
         });
         return true;
     }
 
-    private static boolean startRewind(CastContext ctx, LivingEntity main, List<LivingEntity> entities, int ticksAgo, Consumer<Set<LivingEntity>> onStart, Consumer<Set<LivingEntity>> onEnd) {
+    private static void startRewind(CastContext ctx, LivingEntity main, List<LivingEntity> entities, int ticksAgo, Consumer<Set<LivingEntity>> onStart, Consumer<Set<LivingEntity>> onEnd) {
         Vec3 center = main.getBoundingBox().getCenter();
         Map<LivingEntity, List<Snapshot>> histories = new HashMap<>();
 
@@ -188,13 +185,11 @@ public class RewindSpells {
                 histories.keySet().forEach(e -> e.removeAttached(DOME));
                 if (onEnd != null) onEnd.accept(histories.keySet());
         });
-        return true;
     }
 
     private static boolean isRewinding(LivingEntity entity){
         DomeData data = entity.getAttached(DOME);
         if (data == null) return false;
-        if (data.spell() == Spell.REWIND) return true;
-        return false;
+        return data.spell() == Spell.REWIND;
     }
 }

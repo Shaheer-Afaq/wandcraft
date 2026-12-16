@@ -25,22 +25,22 @@ import static wandcraft.casting.CastUtils.*;
 import static wandcraft.casting.SpellScheduler.endCast;
 import static wandcraft.mod_registerers.ModAttachments.DOME;
 
-public class LevitationSpells {
+public class AerialsSpells {
 
     public static void register(){
-        SpellRegistry.register(Spell.LEVITATION, SpellType.MELEE, LevitationSpells::melee);
-        SpellRegistry.register(Spell.LEVITATION, SpellType.RANGE, LevitationSpells::range);
-        SpellRegistry.register(Spell.LEVITATION, SpellType.SELF, LevitationSpells::self);
+        SpellRegistry.register(Spell.AERIAL, SpellType.MELEE, AerialsSpells::melee);
+        SpellRegistry.register(Spell.AERIAL, SpellType.RANGE, AerialsSpells::range);
+        SpellRegistry.register(Spell.AERIAL, SpellType.SELF, AerialsSpells::self);
     }
 
     private static boolean melee(CastContext ctx){
         LivingEntity target = getTargetInRange(ctx.caster, 4);
         if (target == null || target.getAttached(DOME) != null) return false;
 
-        int duration = ctx.isLong? 240: 180;
+        int duration = ctx.isLong? 160: 90;
         float bubbleRadius = 1.5f;
         int releaseAfter = 15;
-        LevitationGroup group = new LevitationGroup(ctx, target, bubbleRadius, releaseAfter);
+        LevitationGroup group = new LevitationGroup(ctx, target, bubbleRadius, duration);
 
         SpellScheduler.start(ctx, duration, 1,
             c->{
@@ -70,7 +70,7 @@ public class LevitationSpells {
 
         AtomicReference<LivingEntity> hit = new AtomicReference<>();
         SpellProjectileEntity glowOrb = new SpellProjectileEntity(ModEntities.INVISIBLE_PROJECTILE, ctx.level);
-        glowOrb.setAttached(DOME, new DomeData(bubbleRadius, 0xb5fcff, Spell.LEVITATION, ctx.level.getGameTime(), searchDuration, 0.1f, 0.1f));
+        glowOrb.setAttached(DOME, new DomeData(bubbleRadius, 0xb5fcff, Spell.AERIAL, ctx.level.getGameTime(), searchDuration, 0.1f, 0.1f));
 
         SpellScheduler.start(ctx, searchDuration, 1, _ ->{},
                 c->{
@@ -110,7 +110,7 @@ public class LevitationSpells {
                             _ -> group.releaseAll());
                 });
 
-        glowOrb.init(ctx, Spell.LEVITATION, true,
+        glowOrb.init(ctx, Spell.AERIAL, true,
             orb -> {
                 if (!isPresent(ctx.caster, ctx.level)) {
                     orb.discard();
@@ -147,7 +147,7 @@ public class LevitationSpells {
         float speed = ctx.isStrong? 0.8f: 0.4f;
         float radius = ctx.isSplash? 3: 1;
 
-        ctx.caster.setAttached(DOME, new DomeData(radius, 0xb5fcff, Spell.LEVITATION, ctx.level.getGameTime(), duration, 0.1f, 0.1f));
+        ctx.caster.setAttached(DOME, new DomeData(radius, 0xb5fcff, Spell.AERIAL, ctx.level.getGameTime(), duration, 0.1f, 0.1f));
         Vec3 pos = ctx.caster.getBoundingBox().getCenter();
 
         Map<LivingEntity, Vec3> entities = new HashMap<>();
@@ -177,7 +177,7 @@ public class LevitationSpells {
                     });
                 }
             },
-            c -> ctx.caster.removeAttached(DOME)
+                _ -> ctx.caster.removeAttached(DOME)
         );
 
         return true;

@@ -1,6 +1,7 @@
 package wandcraft.blocks;
 
 import net.minecraft.util.StringRepresentable;
+import org.jspecify.annotations.NonNull;
 
 public enum PotStage implements StringRepresentable {
 
@@ -17,7 +18,7 @@ public enum PotStage implements StringRepresentable {
         this.name = name;
     }
     @Override
-    public String getSerializedName() {
+    public @NonNull String getSerializedName() {
         return name;
     }
 }

@@ -24,7 +24,7 @@ public class ModItems {
     public static final Item CRYSTAL_APPLE = register("crystal_apple", CrystalApple::new, new Item.Properties());
 
     public static final Item EMBER_PART = register("ember_part", props -> new SpellPart(props, Spell.EMBER), new Item.Properties());
-    public static final Item LEVITATION_PART = register("levitation_part", props -> new SpellPart(props, Spell.LEVITATION), new Item.Properties());
+    public static final Item AERIAL_PART = register("aerial_part", props -> new SpellPart(props, Spell.AERIAL), new Item.Properties());
     public static final Item REWIND_PART = register("rewind_part", props -> new SpellPart(props, Spell.REWIND), new Item.Properties());
 
     public static final Item MELEE_PART = register("melee_part", props -> new SpellTypePart(props, SpellType.MELEE), new Item.Properties());
@@ -39,7 +39,7 @@ public class ModItems {
         return switch (spell){
             case NONE -> Items.AIR;
             case EMBER -> EMBER_PART;
-            case LEVITATION -> LEVITATION_PART;
+            case AERIAL -> AERIAL_PART;
             case REWIND -> REWIND_PART;
         };
     }
@@ -71,11 +71,16 @@ public class ModItems {
     public static void initialize() {
         CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.COMBAT).register((creativeTab) -> {
             creativeTab.accept(WAND);
-            creativeTab.accept(CRYSTAL);
+        });
+        CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.FOOD_AND_DRINKS).register((creativeTab) -> {
             creativeTab.accept(CRYSTAL_APPLE);
+        });
+
+        CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.INGREDIENTS).register((creativeTab) -> {
+            creativeTab.accept(CRYSTAL);
 
             creativeTab.accept(EMBER_PART);
-            creativeTab.accept(LEVITATION_PART);
+            creativeTab.accept(AERIAL_PART);
             creativeTab.accept(REWIND_PART);
 
             creativeTab.accept(MELEE_PART);

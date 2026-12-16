@@ -13,7 +13,5 @@ public class ModComponents {
             Wandcraft.id("wand_spells"),
             DataComponentType.<WandSpells>builder().persistent(WandSpells.CODEC).build()
     );
-    public static void initialize() {
-
-    }
+    public static void initialize() {}
 }

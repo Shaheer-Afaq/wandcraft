@@ -8,8 +8,6 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
-import wandcraft.casting.CastContext;
-import wandcraft.casting.SpellScheduler;
 
 import java.util.*;
 
@@ -84,8 +82,8 @@ public class RewindTracker {
         return history;
     }
 
-    public static boolean rewind(LivingEntity e, Snapshot s){
-        if (s == null || s.dimension != e.level().dimension()) return false;
+    public static void rewind(LivingEntity e, Snapshot s){
+        if (s == null || s.dimension != e.level().dimension()) return;
         if (e instanceof ServerPlayer player) {
             player.connection.teleport(s.pos.x, s.pos.y, s.pos.z, s.yRot, s.xRot);
             player.getFoodData().setFoodLevel(s.foodLevel);
@@ -95,7 +93,6 @@ public class RewindTracker {
         e.resetFallDistance();
         e.setHealth(s.health);
         e.setRemainingFireTicks(s.fireTicks);
-        return true;
     }
 
 }

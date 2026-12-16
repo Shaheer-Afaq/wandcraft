@@ -11,6 +11,7 @@ import net.minecraft.client.renderer.entity.ThrownItemRenderer;
 import net.minecraft.core.BlockPos;
 import net.minecraft.util.ARGB;
 import net.minecraft.world.level.block.state.BlockState;
+import org.jspecify.annotations.NonNull;
 import wandcraft.client.spell_renderers.DomeParticles;
 import wandcraft.client.spellpot_renderers.SpellPotRenderer;
 import wandcraft.mod_registerers.ModBlockEntities;
@@ -28,12 +29,12 @@ public class WandcraftClient implements ClientModInitializer {
 
 		BlockColorRegistry.register(List.of(new BlockTintSource() {
 			@Override
-			public int color(BlockState state) {
+			public int color(@NonNull BlockState state) {
 				return ARGB.opaque(state.getValue(SpellPot.SPELL).color());
 			}
 
 			@Override
-			public int colorInWorld(BlockState state, BlockAndTintGetter level, BlockPos pos) {
+			public int colorInWorld(@NonNull BlockState state, @NonNull BlockAndTintGetter level, @NonNull BlockPos pos) {
 				return ARGB.opaque(state.getValue(SpellPot.SPELL).color());
 			}
 		}), ModBlocks.SPELL_POT);

@@ -17,6 +17,7 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.item.component.CustomModelData;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
+import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 import wandcraft.Wandcraft;
 import wandcraft.blocks.PotStage;
@@ -39,7 +40,7 @@ public class SpellPotRenderer implements BlockEntityRenderer<SpellPotEntity, Spe
     }
 
     @Override
-    public void extractRenderState(SpellPotEntity pot, SpellPotRenderState state, float partialTicks, Vec3 cameraPosition, ModelFeatureRenderer.@Nullable CrumblingOverlay breakProgress) {
+    public void extractRenderState(SpellPotEntity pot, SpellPotRenderState state, float partialTicks, @NonNull Vec3 cameraPosition, ModelFeatureRenderer.@Nullable CrumblingOverlay breakProgress) {
         BlockEntityRenderer.super.extractRenderState(pot, state, partialTicks, cameraPosition, breakProgress);
 
         Level level = pot.getLevel();
@@ -69,7 +70,7 @@ public class SpellPotRenderer implements BlockEntityRenderer<SpellPotEntity, Spe
     }
 
     @Override
-    public void submit(SpellPotRenderState state, PoseStack poseStack, SubmitNodeCollector submitNodeCollector, CameraRenderState camera) {
+    public void submit(SpellPotRenderState state, @NonNull PoseStack poseStack, @NonNull SubmitNodeCollector submitNodeCollector, @NonNull CameraRenderState camera) {
         ItemStackRenderState[] renderStates = state.parts;
         for (int i = 0;  i < renderStates.length; i++){
             if (renderStates[i].isEmpty()) continue;

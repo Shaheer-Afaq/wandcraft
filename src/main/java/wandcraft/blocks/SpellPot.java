@@ -1,7 +1,6 @@
 package wandcraft.blocks;
 
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.component.DataComponents;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.RandomSource;
@@ -30,8 +29,6 @@ import wandcraft.items.*;
 import wandcraft.spells.*;
 import wandcraft.wand.Wand;
 import wandcraft.wand.WandSpells;
-
-import java.util.Random;
 
 
 public class SpellPot extends BaseEntityBlock {
