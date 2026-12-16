@@ -43,40 +43,27 @@ Brew a spell, a type and a modifier together in the Spell Pot, and power it with
 ### Recipes
 
 **Wand**
-![img_1.png](img_1.png)
 
 **Spell Pot** 
-![img_2.png](img_2.png)
 
 **Crystal Apple**
-![img_3.png](img_3.png)
 
 **Ember Part**
-![img_4.png](img_4.png)
 
 **Aerial Part**
-![img_5.png](img_5.png)
 
 **Rewind Part**
-![img_6.png](img_6.png)
 
 **Melee Part**
-![img_7.png](img_7.png)
 
 **Range Part**
-![img_8.png](img_8.png)
 
 **Self Part**
-![img_9.png](img_9.png)
 
 **Long Part**
-![img_11.png](img_11.png)
 
 **Strong Part**
-![img_10.png](img_10.png)
 
 **Splash Part**
-![img_12.png](img_12.png)
 
 ### Crystal Ore
-![img.png](img.png)
