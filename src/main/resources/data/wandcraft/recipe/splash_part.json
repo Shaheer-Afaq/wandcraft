@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " . ",
+    "#C#",
+    " # "
+  ],
+  "key": {
+    ".": "minecraft:gunpowder",
+    "#": "minecraft:nether_brick",
+    "C": "wandcraft:crystal"
+  },
+  "result": {
+    "id": "wandcraft:splash_part",
+    "count": 2
+  }
+}

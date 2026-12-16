@@ -38,6 +38,12 @@ public class ModAttachments {
                     .syncWith(DomeData.STREAM_CODEC, AttachmentSyncPredicate.all())
     );
 
+    public static final AttachmentType<Boolean> REWIND = AttachmentRegistry.create(
+            Wandcraft.id("rewind"),
+            builder -> builder
+                    .syncWith(ByteBufCodecs.BOOL, AttachmentSyncPredicate.all())
+    );
+
     public static void spendEnergy(Player player, float cost){
         float e = player.getAttachedOrCreate(ENERGY);
         player.setAttached(ENERGY, e - cost);

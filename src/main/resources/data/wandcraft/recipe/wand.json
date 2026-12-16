@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " #C",
+    " O#",
+    "O  "
+  ],
+  "key": {
+    "#": "minecraft:crying_obsidian",
+    "C": "wandcraft:crystal",
+    "O": "minecraft:obsidian"
+  },
+  "result": {
+    "id": "wandcraft:wand"
+  }
+}

@@ -6,9 +6,9 @@ import net.minecraft.util.StringRepresentable;
 public enum SpellMod implements StringRepresentable {
 
     NONE("none", 0),
-    LONG("long", 10),
-    STRONG("strong", 8),
-    SPLASH("splash", 10);
+    LONG("long", 7),
+    STRONG("strong", 6),
+    SPLASH("splash", 9);
 
     SpellMod(String name, float cost) {
         this.name = name;

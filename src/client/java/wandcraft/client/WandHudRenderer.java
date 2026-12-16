@@ -88,7 +88,7 @@ public class WandHudRenderer {
             int cooldownWidth = Math.toIntExact((maxX - minX) * Math.max(getCooldown(player) - player.level().getGameTime(), 0) / MAX_COOLDOWN);
 
             g.fill(minX, ty - padding, tx + font.width(info) + padding, ty + font.lineHeight + padding - 1, 0xFF1A1A2E);
-            g.fill(minX, ty - padding, minX + cooldownWidth, ty + font.lineHeight + padding - 1, 0xFFA78BFA);
+            g.fill(minX, ty - padding, minX + cooldownWidth, ty + font.lineHeight + padding - 1, 0xFF636363);
 
             g.text(font, info, tx, ty, 0xFFFFFFFF, true);
         }

@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " C ",
+    "#c#",
+    " # "
+  ],
+  "key": {
+    "C": "minecraft:copper_sword",
+    "#": "minecraft:green_dye",
+    "c": "wandcraft:crystal"
+  },
+  "result": {
+    "id": "wandcraft:melee_part",
+    "count": 2
+  }
+}

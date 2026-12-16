@@ -22,7 +22,7 @@ public class ModEvents {
             if (server.getTickCount() % 3 != 0) return;
             for (ServerPlayer p : server.getPlayerList().getPlayers()){
                 float energy = p.getAttachedOrCreate(ModAttachments.ENERGY);
-                if (energy < MAX_ENERGY) p.setAttached(ModAttachments.ENERGY, Math.min(energy + 10f, MAX_ENERGY));
+                if (energy < MAX_ENERGY) p.setAttached(ModAttachments.ENERGY, Math.min(energy + 0.5f, MAX_ENERGY));
             }
         });
 

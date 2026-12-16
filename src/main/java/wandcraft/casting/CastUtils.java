@@ -89,6 +89,21 @@ public class CastUtils {
         level.sendParticles(particle, pos.x, pos.y, pos.z, count, xd, yd, zd, 0);
     }
 
+    public static void sendParticleBurst(ServerLevel level, Vec3 pos, int count, List<ParticleOptions> particles) {
+        RandomSource random = level.getRandom();
+
+        for (int i = 0; i < count; i++) {
+            double angle = random.nextDouble() * Math.PI * 2;
+            double dy = random.nextDouble() * 2 - 1;
+            double dx = Math.cos(angle);
+            double dz = Math.sin(angle);
+
+            ParticleOptions particle = particles.get(random.nextInt(particles.size()));
+
+            level.sendParticles(particle, true, false, pos.x, pos.y, pos.z, 0, dx, dy, dz, 0.1 + random.nextDouble() * 0.3);
+        }
+    }
+
     public static void playSound(ServerLevel level, Vec3 pos, SoundEvent sound, float minVol, float maxVol, float minPitch, float maxPitch){
         RandomSource random = level.getRandom();
         level.playSound(null, pos.x, pos.y, pos.z, sound, SoundSource.PLAYERS, Mth.lerp(random.nextFloat(), minVol, maxVol), Mth.lerp(random.nextFloat(), minPitch, maxPitch));

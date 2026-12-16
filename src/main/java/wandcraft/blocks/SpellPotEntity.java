@@ -2,7 +2,6 @@ package wandcraft.blocks;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
-import net.minecraft.core.particles.DustParticleOptions;
 import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
@@ -27,6 +26,10 @@ import wandcraft.spells.Spell;
 import wandcraft.spells.SpellMod;
 import wandcraft.spells.SpellType;
 import wandcraft.wand.StoredSpell;
+
+import java.util.List;
+
+import static wandcraft.casting.CastUtils.sendParticleBurst;
 
 
 public class SpellPotEntity extends BlockEntity {
@@ -119,7 +122,7 @@ public class SpellPotEntity extends BlockEntity {
             level.playSound(null, pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, SoundEvents.GENERIC_EXPLODE, SoundSource.BLOCKS, 1.0F, 1.5F);
             level.playSound(null, pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, SoundEvents.FIREWORK_ROCKET_LARGE_BLAST, SoundSource.BLOCKS, 1.0F, 1.5F);
             level.playSound(null, pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, SoundEvents.FIREWORK_ROCKET_TWINKLE, SoundSource.BLOCKS, 1.0F, 1.5F);
-            spawnBurst((ServerLevel) level, pos, pot.getSpell().color());
+            sendParticleBurst((ServerLevel) level, new Vec3(pos.getX() + 0.5, pos.getY() + 1.1, pos.getZ() + 0.5), 30, List.of(ParticleTypes.END_ROD, ParticleTypes.FIREWORK));
             pot.updateBlockState();
         }
     }
@@ -140,23 +143,6 @@ public class SpellPotEntity extends BlockEntity {
         }
     }
 
-    public static void spawnBurst(ServerLevel level, BlockPos pos, int color) {
-        RandomSource random = level.getRandom();
-        double cx = pos.getX() + 0.5, cy = pos.getY() + 1.1, cz = pos.getZ() + 0.5;
-
-        for (int i = 0; i < 100; i++) {
-            double angle = random.nextDouble() * Math.PI * 2;
-            double dy = random.nextDouble() * 2 - 1;
-            double dx = Math.cos(angle);
-            double dz = Math.sin(angle);
-
-            ParticleOptions particle;
-            if (random.nextFloat() < 0.5) particle = ParticleTypes.END_ROD;
-            else particle = ParticleTypes.FIREWORK;
-
-            level.sendParticles(particle, cx, cy, cz, 0, dx, dy, dz, 0.1 + random.nextDouble() * 0.3);
-        }
-    }
 
     @Override
     protected void saveAdditional(ValueOutput output) {

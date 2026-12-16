@@ -18,7 +18,7 @@ public class RewindTracker {
     private static final int capacity = 140 / interval;
     private static final int range = 70;
 
-    public record Snapshot(ResourceKey<Level> dimension, Vec3 pos, float yRot, float xRot, float health, int fireTicks){}
+    public record Snapshot(ResourceKey<Level> dimension, Vec3 pos, float yRot, float xRot, float health, int fireTicks, int foodLevel){}
     private static final Map<UUID, History> histories = new HashMap<>();
 
     public static class History {
@@ -68,7 +68,8 @@ public class RewindTracker {
     }
 
     private static Snapshot createSnapshot(LivingEntity e){
-        return new Snapshot(e.level().dimension(), e.position(),  e.getYRot(), e.getXRot(), e.getHealth(), e.getRemainingFireTicks());
+
+        return new Snapshot(e.level().dimension(), e.position(),  e.getYRot(), e.getXRot(), e.getHealth(), e.getRemainingFireTicks(), e instanceof Player player? player.getFoodData().getFoodLevel(): 0);
     }
 
     public static List<Snapshot> getHistory(LivingEntity e, int ticksAgo){
@@ -85,7 +86,10 @@ public class RewindTracker {
 
     public static boolean rewind(LivingEntity e, Snapshot s){
         if (s == null || s.dimension != e.level().dimension()) return false;
-        if (e instanceof ServerPlayer player) player.connection.teleport(s.pos.x, s.pos.y, s.pos.z, s.yRot, s.xRot);
+        if (e instanceof ServerPlayer player) {
+            player.connection.teleport(s.pos.x, s.pos.y, s.pos.z, s.yRot, s.xRot);
+            player.getFoodData().setFoodLevel(s.foodLevel);
+        }
         else e.teleportTo(s.pos.x, s.pos.y, s.pos.z);
         e.setDeltaMovement(Vec3.ZERO);
         e.resetFallDistance();

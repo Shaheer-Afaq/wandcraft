@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " . ",
+    "#C#",
+    " # "
+  ],
+  "key": {
+    ".": "minecraft:redstone",
+    "#": "minecraft:nether_brick",
+    "C": "wandcraft:crystal"
+  },
+  "result": {
+    "id": "wandcraft:long_part",
+    "count": 2
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " ) ",
+    "#C#",
+    " # "
+  ],
+  "key": {
+    ")": "minecraft:bow",
+    "#": "minecraft:green_dye",
+    "C": "wandcraft:crystal"
+  },
+  "result": {
+    "id": "wandcraft:range_part",
+    "count": 2
+  }
+}

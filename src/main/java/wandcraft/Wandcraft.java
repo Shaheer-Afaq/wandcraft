@@ -11,12 +11,10 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.level.levelgen.GenerationStep;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import wandcraft.casting.SpellEvents;
 import wandcraft.casting.SpellRegistry;
 import wandcraft.casting.SpellScheduler;
 import wandcraft.casting.spells.RewindTracker;
 import wandcraft.mod_registerers.*;
-import wandcraft.utils.TaskScheduler;
 
 public class Wandcraft implements ModInitializer {
 	public static final String MOD_ID = "wandcraft";
@@ -35,8 +33,6 @@ public class Wandcraft implements ModInitializer {
         ModEntities.initialize();
 		SpellScheduler.initialize();
 		SpellRegistry.initialize();
-		SpellEvents.initialize();
-		TaskScheduler.initialize();
 		RewindTracker.initialize();
 
 		BiomeModifications.addFeature(

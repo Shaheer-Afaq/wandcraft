@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " . ",
+    "#C#",
+    " # "
+  ],
+  "key": {
+    ".": "minecraft:glowstone_dust",
+    "#": "minecraft:nether_brick",
+    "C": "wandcraft:crystal"
+  },
+  "result": {
+    "id": "wandcraft:strong_part",
+    "count": 2
+  }
+}

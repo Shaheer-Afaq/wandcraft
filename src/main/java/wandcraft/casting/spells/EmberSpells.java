@@ -31,6 +31,7 @@ import java.util.List;
 import java.util.function.Consumer;
 
 import static wandcraft.casting.CastUtils.*;
+import static wandcraft.mod_registerers.ModAttachments.DOME;
 
 public class EmberSpells {
 
@@ -108,7 +109,7 @@ public class EmberSpells {
                         e.igniteForSeconds(4);
                     });
 
-                    c.caster.setAttached(ModAttachments.DOME, null);
+                    c.caster.removeAttached(DOME);
                     playSound(c.level, center, SoundEvents.GENERIC_EXPLODE.value(), 1, 1.5f, 0.4f, 0.8f);
                     List<ParticleOptions> particles = List.of(
                             ParticleTypes.FLAME

@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " # ",
+    "#C#",
+    "OFO"
+  ],
+  "key": {
+    "#": "minecraft:phantom_membrane",
+    "C": "wandcraft:crystal",
+    "O": "minecraft:obsidian",
+    "F": "minecraft:feather"
+  },
+  "result": {
+    "id": "wandcraft:levitation_part",
+    "count": 2
+  }
+}

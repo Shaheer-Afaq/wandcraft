@@ -45,7 +45,7 @@ public class LevitationGroup {
         });
 
         if (isPresent(target, ctx.level)) return true;
-        target.setAttached(DOME, null);
+        target.removeAttached(DOME);
 
         LivingEntity next = targets.stream().min(Comparator.comparingDouble(e -> e.position().distanceToSqr(center))).orElse(null);
         if (next == null) return false;
@@ -86,7 +86,7 @@ public class LevitationGroup {
     }
 
     public void releaseAll(){
-        target.setAttached(DOME, null);
+        target.removeAttached(DOME);
         for (LivingEntity e: targets) e.setNoGravity(false);
         targets.clear();
         Vec3 pos = target.position();

@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " C ",
+    "#c#",
+    " # "
+  ],
+  "key": {
+    "C": "minecraft:copper_helmet",
+    "#": "minecraft:green_dye",
+    "c": "wandcraft:crystal"
+  },
+  "result": {
+    "id": "wandcraft:self_part",
+    "count": 2
+  }
+}

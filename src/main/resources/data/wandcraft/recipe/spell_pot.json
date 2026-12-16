@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "#u#",
+    "O#O"
+  ],
+  "key": {
+    "#": "minecraft:crying_obsidian",
+    "u": "minecraft:water_bucket",
+    "O": "minecraft:obsidian"
+  },
+  "result": {
+    "id": "wandcraft:spell_pot"
+  }
+}

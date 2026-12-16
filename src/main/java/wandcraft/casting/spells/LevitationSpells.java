@@ -124,7 +124,7 @@ public class LevitationSpells {
                     ctx.level.playSound(null, orb.getX(), orb.getY(), orb.getZ(), SoundEvents.BEACON_POWER_SELECT, SoundSource.PLAYERS, 1, ctx.progress() * 0.8f + 0.8f);
                     ctx.level.playSound(null, pos.x, pos.y, pos.z, SoundEvents.BEACON_POWER_SELECT, SoundSource.PLAYERS, 1, ctx.progress() * 0.8f + 0.8f);
                 }
-                sendParticleRay(ctx.level, center, pos, 0.5f, 2, ParticleTypes.ELECTRIC_SPARK);
+                sendParticleRay(ctx.level, center, pos, 0.3f, 2, ParticleTypes.ELECTRIC_SPARK);
 
                 LivingEntity entity = getNearestEntity(ctx.level, ctx.caster, center, bubbleRadius);
                 if (entity != null && entity.getAttached(DOME) == null) {
@@ -177,7 +177,7 @@ public class LevitationSpells {
                     });
                 }
             },
-            c -> ctx.caster.setAttached(DOME, null)
+            c -> ctx.caster.removeAttached(DOME)
         );
 
         return true;

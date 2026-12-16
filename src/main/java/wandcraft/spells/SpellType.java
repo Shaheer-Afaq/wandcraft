@@ -6,9 +6,9 @@ import net.minecraft.util.StringRepresentable;
 public enum SpellType implements StringRepresentable {
 
     NONE("none", 0),
-    MELEE("melee", 8),
-    RANGE("range", 15),
-    SELF("self", 10);
+    MELEE("melee", 9),
+    RANGE("range", 13),
+    SELF("self", 11);
 
     SpellType(String name, float cost) {
         this.name = name;
