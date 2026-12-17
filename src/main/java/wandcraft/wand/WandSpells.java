@@ -2,6 +2,10 @@ package wandcraft.wand;
 
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.phys.Vec3;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -31,5 +35,23 @@ public record WandSpells(List<StoredSpell> storedSpells, int currentIndex){
 
     public WandSpells next(){
         return storedSpells.isEmpty() ? this: new WandSpells(storedSpells, (currentIndex + 1) % storedSpells.size());
+    }
+
+    public WandSpells useCurrent(ServerPlayer player){
+        StoredSpell s = current();
+        if (s == null) return this;
+
+        List<StoredSpell> spells = new ArrayList<>(storedSpells);
+
+        if (s.uses() <= 1){
+            spells.remove(currentIndex);
+            int nextIndex = spells.isEmpty()? 0: Math.min(currentIndex, spells.size() - 1);
+            Vec3 pos = player.getEyePosition();
+            player.level().playSound(null, pos.x, pos.y, pos.z, SoundEvents.RESPAWN_ANCHOR_DEPLETE, SoundSource.PLAYERS, 1.0f, 0.5f);
+            return new WandSpells(spells, nextIndex);
+        }
+
+        spells.set(currentIndex, s.withUses(s.uses() - 1));
+        return new WandSpells(spells, currentIndex);
     }
 }

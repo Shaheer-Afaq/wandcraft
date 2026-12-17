@@ -26,7 +26,7 @@ public class CrystalApple extends Item {
 
     @Override
     public InteractionResult use(final Level level, final Player player, final InteractionHand hand) {
-        if (getEnergy(player) > 75f) return InteractionResult.FAIL;
+        if (getEnergy(player) > 85f) return InteractionResult.FAIL;
         return super.use(level, player, hand);
     }
 
@@ -34,7 +34,7 @@ public class CrystalApple extends Item {
     public ItemStack finishUsingItem(final ItemStack itemStack, final Level level, final LivingEntity entity) {
         ItemStack result = super.finishUsingItem(itemStack, level, entity);
         if (entity instanceof ServerPlayer player ){
-            player.setAttached(ModAttachments.ENERGY, Math.min(getEnergy(player) + 25f, MAX_ENERGY));
+            player.setAttached(ModAttachments.ENERGY, Math.min(getEnergy(player) + 15f, MAX_ENERGY));
             ((ServerLevel) level).sendParticles(new DustParticleOptions(0x45eaf9, 1),
                     player.getX(), player.getY() + 1, player.getZ(), 20, 0.4, 0.5, 0.4, 0.02);
             level.playSound(null, player.blockPosition(), SoundEvents.ALLAY_ITEM_GIVEN,  SoundSource.PLAYERS, 1.5F, 1.2F);

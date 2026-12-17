@@ -2,11 +2,13 @@ package wandcraft.client;
 
 import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.VanillaHudElements;
+import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.TextColor;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.ARGB;
 import net.minecraft.world.entity.player.Player;
@@ -76,7 +78,8 @@ public class WandHudRenderer {
                     .append(Component.translatable(type.getKey()))
                     .append(Component.literal(" "))
                     .append(Component.translatable(mod.getKey()))
-                    .withColor(s.color());
+                    .withColor(s.color())
+                    .append(Component.literal(" " + spell.uses() + "/" + StoredSpell.MAX_USES).withColor(TextColor.GRAY));
 
             int tx = g.guiWidth()/2 - font.width(info)/2;
             int ty = y - 21;

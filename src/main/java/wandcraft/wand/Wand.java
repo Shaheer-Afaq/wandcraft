@@ -58,6 +58,7 @@ public class Wand extends Item {
 
         if (player instanceof ServerPlayer serverPlayer) {
             if (!castSpell(serverPlayer, spell)) return InteractionResult.FAIL;
+            setSpells(stack, spells.useCurrent(serverPlayer));
             resetCooldown(serverPlayer);
         }
         return InteractionResult.SUCCESS;
@@ -102,6 +103,8 @@ public class Wand extends Item {
             if (selected) line.withStyle(ChatFormatting.BOLD);
 
             line.append(Component.literal(" " + spell.cost() + " energy").withStyle(ChatFormatting.GRAY));
+            line.append(Component.literal(" " + spell.uses() + "/" + StoredSpell.MAX_USES).withStyle(ChatFormatting.DARK_GRAY));
+
             builder.accept(line);
         }
     }
