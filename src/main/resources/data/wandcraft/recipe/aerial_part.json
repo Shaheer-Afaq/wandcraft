@@ -3,13 +3,13 @@
   "pattern": [
     " # ",
     "#C#",
-    "OFO"
+    "OPO"
   ],
   "key": {
-    "#": "minecraft:phantom_membrane",
+    "#": "minecraft:feather",
     "C": "wandcraft:crystal",
     "O": "minecraft:obsidian",
-    "F": "minecraft:feather"
+    "P": "minecraft:phantom_membrane"
   },
   "result": {
     "id": "wandcraft:aerial_part",
