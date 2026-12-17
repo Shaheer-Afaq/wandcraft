@@ -1,6 +1,6 @@
 # Wandcraft
 
-A magic mod which adds modular spells. 
+A magic mod with modular spells. 
 
 Brew a spell, a type and a modifier together in the Spell Pot, and power it with a crystal. Load the spell into your Wand and cast it using crystal energy.
 
@@ -64,7 +64,7 @@ Brew a spell, a type and a modifier together in the Spell Pot, and power it with
 
 **Rewind Part**
 
-<img width="400" alt="wandcraft_rewind_part" src="https://github.com/user-attachments/assets/649d2911-5f65-4ecf-8741-ea293050e97a" />
+<img width="400" alt="wandcraft_rewind_part" src="https://github.com/user-attachments/assets/4beb1628-112a-4337-b381-f3e24fb1a553" />
 
 **Melee Part**
 
@@ -95,7 +95,6 @@ Brew a spell, a type and a modifier together in the Spell Pot, and power it with
 
 ---
 ## Spell Details
-
 Long Mod (usually) increases the duration of the spell.
 
 Strong Mod effects can vary depending on the spell.
@@ -118,3 +117,15 @@ Splash Mod targets multiple entities at once.
 - Self: Moves the caster back in time. Strong Mod summons a shockwave at the end, pushing nearby entities away.
 
 Note: Rewind only tracks players and living entities in a 70-block radius of each player.
+
+---
+
+<img width="400" alt="2026-12-17_17 14 54-edited" src="https://github.com/user-attachments/assets/4cc23c1f-9f41-4764-a61f-aa767d5b6bf2" />
+<br/>
+<img width="400" alt="2026-12-17_17 19 28-edited" src="https://github.com/user-attachments/assets/483bb576-814b-41c5-a99a-54db930dc7a4" />
+<br/>
+<img width="400" alt="2026-12-17_17 21 53-edited" src="https://github.com/user-attachments/assets/149a1be6-748e-46b6-8b52-1026e708860d" />
+<br/>
+<img width="400" alt="2026-12-17_17 23 24-edited" src="https://github.com/user-attachments/assets/368fa130-5011-47c3-9382-cb08f7191548" />
+<br/>
+<img width="400" alt="2026-12-17_17 26 46-edited" src="https://github.com/user-attachments/assets/ff5a8506-ae65-43a7-bb44-6f0087209616" />
