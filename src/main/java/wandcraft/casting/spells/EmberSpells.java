@@ -5,6 +5,8 @@ import net.minecraft.core.particles.ColorParticleOption;
 import net.minecraft.core.particles.DustParticleOptions;
 import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.network.protocol.game.ClientboundSetEntityMotionPacket;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.ARGB;
@@ -79,13 +81,13 @@ public class EmberSpells {
         SpellScheduler.start(ctx, duration, 1,
                 c -> {
                     float radius = data.radius() * (1 + c.age * 0.025f);
-                    float damage = (float) c.age / ctx.totalTicks * (c.isStrong ? 8 : 4);
+                    float damage = (float) c.age / ctx.totalTicks * (c.isStrong ? 20 : 12);
                     Vec3 center = c.caster.getBoundingBox().getCenter();
 
                     Consumer<LivingEntity> hit = (e) -> {
                         e.hurtServer(c.level, c.level.damageSources().playerAttack(c.caster), damage);
                         Vec3 pos = e.getBoundingBox().getCenter();
-                        e.igniteForSeconds(0.5f);
+                        e.igniteForTicks(1);
                         c.level.sendParticles(ParticleTypes.LAVA, pos.x, pos.y, pos.z, 5, 0.5, 0.5, 0.5, 0.05);
                     };
 
@@ -105,8 +107,8 @@ public class EmberSpells {
                     float radius = data.radius() * (1 + c.age * 0.025f);
 
                     forEachEntityInRadius(c.level, c.caster, center, radius, e -> {
-                        e.hurtServer(c.level, c.level.damageSources().explosion(null, c.caster), c.isStrong? 16: 8);
-                        e.igniteForSeconds(4);
+                        e.hurtServer(c.level, c.level.damageSources().explosion(null, c.caster), c.isStrong? 40: 25);
+                        e.igniteForSeconds(3);
                     });
 
                     c.caster.removeAttached(DOME);
@@ -138,17 +140,18 @@ public class EmberSpells {
                 List<Entity> entities = new ArrayList<>();
 
                 if (ctx.isSplash) {
-                    entities = ctx.level.getEntities(null, getHitboxAround(hitPos, 3f));
+                    forEachEntityInRadius(ctx.level, null, hitPos, 3, entities::add);
                 } else {
-                    entities.add(getNearestEntity(ctx.level, null, hitPos, 0.5f));
+                    entities.add(getNearestEntity(ctx.level, null, hitPos, 1f));
                 }
 
                 for (Entity entity : entities){
                     if (entity == null) continue;
                     entity.push(entity.position().subtract(hitPos).normalize().scale(projectile.getDeltaMovement().length()));
+                    if (entity instanceof ServerPlayer p) p.connection.send(new ClientboundSetEntityMotionPacket(p));
                     if (entity == ctx.caster) continue;
                     entity.igniteForSeconds(2);
-                    entity.hurtServer(ctx.level, ctx.level.damageSources().explosion(entity, ctx.caster), ctx.isStrong? 20f: 10f);
+                    entity.hurtServer(ctx.level, ctx.level.damageSources().explosion(entity, ctx.caster), ctx.isStrong? 30f: 20f);
                 }
 
                 playSound(ctx.level, hitPos, SoundEvents.DRAGON_FIREBALL_EXPLODE, 2f, 2f, 0.7f, 1.5f);

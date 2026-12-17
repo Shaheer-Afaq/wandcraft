@@ -2,7 +2,9 @@ package wandcraft.casting.spells;
 
 import net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents;
 import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.network.protocol.game.ClientboundSetEntityMotionPacket;
 import net.minecraft.network.protocol.game.ClientboundSoundPacket;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.effect.MobEffectCategory;
@@ -140,14 +142,17 @@ public class RewindSpells {
         int ticksAgo = ctx.isLong? 140: 70;
 
         startRewind(ctx, ctx.caster, null, ticksAgo, null,
-            entities ->{
+            _ ->{
             if (ctx.isStrong){
                 List<MobEffectInstance> effects = List.copyOf(ctx.caster.getActiveEffects());
                 effects.forEach(effect -> {
                     if (effect.getEffect().value().getCategory() == MobEffectCategory.HARMFUL) ctx.caster.removeEffect(effect.getEffect());
                 });
                 Vec3 c = ctx.caster.getBoundingBox().getCenter();
-                forEachEntityInRadius(ctx.level, ctx.caster, c, 3, e-> e.push(e.getBoundingBox().getCenter().subtract(c).normalize().scale(2)));
+                forEachEntityInRadius(ctx.level, ctx.caster, c, 3, e-> {
+                    e.push(e.getBoundingBox().getCenter().subtract(c).normalize().scale(2));
+                    if (e instanceof ServerPlayer p) p.connection.send(new ClientboundSetEntityMotionPacket(p));
+                });
                 ctx.level.playSound(null, c.x, c.y, c.z, SoundEvents.GHAST_SHOOT, SoundSource.PLAYERS, 1, 2);
                 sendParticleBurst(ctx.level, c, 100, 0.3, List.of(ParticleTypes.WHITE_SMOKE, ParticleTypes.CLOUD));
             }

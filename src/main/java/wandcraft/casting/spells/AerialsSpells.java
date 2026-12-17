@@ -37,7 +37,7 @@ public class AerialsSpells {
         LivingEntity target = getTargetInRange(ctx.caster, 4);
         if (target == null || target.getAttached(DOME) != null) return false;
 
-        int duration = ctx.isLong? 160: 90;
+        int duration = ctx.isLong? 140: 90;
         float bubbleRadius = 1.5f;
         int releaseAfter = 15;
         LevitationGroup group = new LevitationGroup(ctx, target, bubbleRadius, duration);

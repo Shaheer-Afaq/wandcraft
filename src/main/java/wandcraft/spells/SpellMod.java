@@ -7,7 +7,7 @@ public enum SpellMod implements StringRepresentable {
 
     NONE("none", 0),
     LONG("long", 7),
-    STRONG("strong", 6),
+    STRONG("strong", 7),
     SPLASH("splash", 9);
 
     SpellMod(String name, float cost) {

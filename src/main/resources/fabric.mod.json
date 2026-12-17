@@ -2,7 +2,7 @@
 	"schemaVersion": 1,
 	"id": "wandcraft",
 	"version": "${version}",
-	"name": "wandcraft",
+	"name": "Wandcraft",
 	"description": "A magic mod with modular spells",
 	"authors": [
 		"Sh_aq"
