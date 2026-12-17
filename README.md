@@ -129,3 +129,6 @@ Note: Rewind only tracks players and living entities in a 70-block radius of eac
 <img width="400" alt="2026-12-17_17 23 24-edited" src="https://github.com/user-attachments/assets/368fa130-5011-47c3-9382-cb08f7191548" />
 <br/>
 <img width="400" alt="2026-12-17_17 26 46-edited" src="https://github.com/user-attachments/assets/ff5a8506-ae65-43a7-bb44-6f0087209616" />
+<br/>
+<img width="400" alt="image" src="https://github.com/user-attachments/assets/8109c6e1-b898-4af5-ab0c-7f2d5c742e6b" />
+
