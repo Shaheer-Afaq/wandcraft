@@ -78,11 +78,11 @@ Brew a spell, a type and a modifier together in the Spell Pot, and power it with
 
 <img width="400" alt="wandcraft_self_part" src="https://github.com/user-attachments/assets/22348c8e-46a6-48fb-8740-f06cbfe77490" />
 
-**Long Part**
+**Strong Part**
 
 <img width="400" alt="wandcraft_strong_part" src="https://github.com/user-attachments/assets/1de84079-4dc0-4087-9843-71b241a9dc8a" />
 
-**Strong Part**
+**Long Part**
 
 <img width="400" alt="wandcraft_long_part" src="https://github.com/user-attachments/assets/c3f249bd-caf2-481d-a4bc-db48386f0842" />
 
